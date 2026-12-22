@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova UI · 组件与交互示例 | Elliott</title>
+<meta name="author" content="Elliott (@night-k)">
+<meta name="description" content="浏览 Nova UI 的设计规范与组件示例，切换主题、体验三档动效并查看示例代码。">
+<meta name="theme-color" content="#0ea5e9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nova UI · 组件与交互示例 | Elliott">
+<meta property="og:description" content="浏览 Nova UI 的设计规范与组件示例，切换主题、体验三档动效并查看示例代码。">
+<meta property="og:image" content="https://night-k.github.io/nova-ui/assets/library.png">
+<link rel="icon" type="image/svg+xml" href="../assets/nova.svg">
+<link rel="stylesheet" href="nova.css">
+<style>
+/* 仅文档页使用的样式（doc- 前缀），不属于组件库 */
+.doc-wrap { position: relative; max-width: 1680px; margin: 0 auto; display: grid; gap: 18px; }
+.doc-group { display: flex; align-items: center; gap: 12px; margin: 22px 4px 0; font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--nv-faint); }
+.doc-group::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--nv-primary-line), transparent); }
+.doc-sec { padding: 22px 24px 24px; scroll-margin-top: 12px; }
+.doc-h { display: flex; align-items: center; gap: 10px; }
+.doc-h h2 { font-size: 19px; font-weight: 800; letter-spacing: .3px; }
+.doc-h h2 small { font: 600 13px var(--nv-font-num); color: var(--nv-faint); margin-left: 6px; letter-spacing: .5px; }
+.doc-p { margin-top: 6px; color: var(--nv-muted); font-size: 13px; }
+.doc-use { margin-top: 12px; display: flex; gap: 10px; padding: 10px 14px; border-radius: 12px; font-size: 12.5px; color: var(--nv-ink-2); background: var(--nv-grad-soft); }
+.doc-use b { flex: none; color: var(--nv-primary-2); }
+.doc-demo {
+  position: relative; margin-top: 14px; padding: 24px; border-radius: 16px; border: 1px dashed color-mix(in srgb, var(--nv-primary) 22%, transparent);
+  background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--nv-primary) 14%, transparent) 1px, transparent 0) 0 0 / 18px 18px, rgba(248,250,252,.6);
+}
+.doc-demo > .doc-label { position: absolute; top: -10px; left: 14px; padding: 0 8px; font-size: 11px; font-weight: 700; color: var(--nv-faint); background: #fff; border-radius: 6px; }
+.doc-sub { font-size: 12px; font-weight: 700; color: var(--nv-muted); margin: 18px 0 8px; }
+.doc-sub:first-child { margin-top: 0; }
+.doc-code { margin-top: 10px; }
+.doc-code summary { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 9px; cursor: pointer; list-style: none; font-size: 12.5px; font-weight: 600; color: var(--nv-primary); transition: background .2s; }
+.doc-code summary::-webkit-details-marker { display: none; }
+.doc-code summary:hover { background: var(--nv-primary-soft); }
+.doc-code summary svg { width: 14px; height: 14px; }
+.doc-code pre {
+  position: relative; margin: 8px 0 0; padding: 16px 18px; max-height: 380px; overflow: auto; border-radius: 14px;
+  font: 12px/1.75 var(--nv-font-mono); color: #cbd5e1; background: #0b1220; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+}
+.doc-code pre .t { color: #7dd3fc; } .doc-code pre .a { color: #c4b5fd; } .doc-code pre .s { color: #86efac; }
+.doc-copy { position: absolute; right: 10px; top: 10px; height: 26px; padding: 0 10px; border-radius: 8px; font-size: 11.5px; color: #e2e8f0; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); cursor: pointer; }
+.doc-copy:hover { background: rgba(255,255,255,.16); }
+.doc-api { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 12.5px; }
+.doc-api th { text-align: left; padding: 8px 10px; color: var(--nv-muted); font-weight: 600; border-bottom: 1px solid var(--nv-line); }
+.doc-api td { padding: 8px 10px; border-bottom: 1px dashed var(--nv-line); color: var(--nv-ink-2); vertical-align: top; }
+.doc-api code, .doc-p code, .doc-use code { font: 12px var(--nv-font-mono); padding: 1px 6px; border-radius: 6px; color: var(--nv-primary-2); background: color-mix(in srgb, var(--nv-primary-2) 8%, #fff); }
+
+.doc-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.doc-sw { border-radius: 16px; overflow: hidden; background: #fff; box-shadow: var(--nv-sh-1); border: 1px solid var(--nv-line); transition: transform .4s var(--nv-spring); }
+.doc-sw:hover { transform: translateY(-4px); }
+.doc-sw i { display: block; height: 72px; background: var(--c); }
+.doc-sw div { padding: 10px 12px; font-size: 12px; }
+.doc-sw b { display: block; font-size: 13px; }
+.doc-sw code { font: 11px var(--nv-font-mono); color: var(--nv-muted); }
+.doc-type > div { display: flex; align-items: baseline; gap: 18px; padding: 10px 0; border-bottom: 1px dashed var(--nv-line); }
+.doc-type > div > code { width: 150px; flex: none; font: 11.5px var(--nv-font-mono); color: var(--nv-muted); }
+.doc-boxes { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; }
+.doc-box { display: grid; justify-items: center; gap: 8px; font: 11px var(--nv-font-mono); color: var(--nv-muted); }
+.doc-box > i { display: block; background: var(--nv-grad); }
+.doc-box > span { display: block; width: 110px; height: 70px; border-radius: 14px; background: #fff; }
+.doc-motion { display: grid; gap: 12px; }
+.doc-motion > div { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 14px; font-size: 12px; }
+.doc-motion code { font: 11.5px var(--nv-font-mono); color: var(--nv-muted); }
+.doc-track { position: relative; height: 34px; border-radius: 17px; background: #fff; box-shadow: inset 0 0 0 1px var(--nv-line); }
+.doc-track i { position: absolute; left: 4px; top: 4px; width: 26px; height: 26px; border-radius: 50%; background: var(--nv-grad); box-shadow: 0 6px 14px -4px var(--nv-primary-glow); transition: left 1s var(--e); }
+.doc-motion.is-go .doc-track i { left: calc(100% - 30px); }
+.doc-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.doc-icons button { display: grid; justify-items: center; gap: 8px; padding: 14px 6px 10px; border-radius: 14px; background: #fff; border: 1px solid var(--nv-line); font: 11px var(--nv-font-mono); color: var(--nv-muted); transition: all .3s var(--nv-spring); }
+.doc-icons button svg { width: 22px; height: 22px; color: var(--nv-ink-2); transition: color .2s, transform .4s var(--nv-spring); }
+.doc-icons button:hover { transform: translateY(-3px); border-color: var(--nv-primary-line); box-shadow: var(--nv-glow); color: var(--nv-primary); }
+.doc-icons button:hover svg { color: var(--nv-primary); transform: scale(1.15); }
+.doc-icons button:active { transform: translateY(-1px) scale(.97); }
+.doc-cols { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 18px; }
+.doc-side-card { margin: 0 4px; padding: 12px 14px; border-radius: 14px; font-size: 12px; color: var(--nv-muted); background: var(--nv-grad-soft); }
+.doc-side-card b { display: block; color: var(--nv-ink); font-size: 13px; }
+.doc-presets button { display: inline-flex; align-items: center; gap: 6px; }
+.doc-presets button i { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--a), var(--b)); }
+.doc-shell-mini { display: grid; grid-template-columns: 120px 1fr; gap: 10px; height: 210px; padding: 10px; border-radius: 16px; background: var(--nv-bg); box-shadow: inset 0 0 0 1px var(--nv-line); }
+.doc-shell-mini > div { border-radius: 12px; background: rgba(255,255,255,.85); box-shadow: var(--nv-sh-1); display: grid; place-items: center; font-size: 11.5px; color: var(--nv-muted); }
+.doc-shell-mini > section { display: grid; grid-template-rows: 40px 1fr; gap: 10px; }
+.doc-shell-mini > section > div { border-radius: 12px; background: rgba(255,255,255,.85); box-shadow: var(--nv-sh-1); display: grid; place-items: center; font-size: 11.5px; color: var(--nv-muted); }
+@media (max-width: 1100px) { .doc-cols { --n: 1 !important; } }
+
+#top { scroll-behavior:auto; }
+.doc-wrap { grid-template-columns:minmax(0,1fr); }
+.doc-sec,.doc-demo,.doc-code,.doc-cols>* { min-width:0; }
+.doc-sec { padding:var(--nv-s5) var(--nv-s6); border-radius:var(--nv-r-md); }
+.doc-demo { background:#f7faff; border:1px solid #e0e8f2; padding:var(--nv-s5); }
+.doc-h { flex-wrap:wrap; }
+.doc-p,.doc-use { overflow-wrap:anywhere; }
+.doc-use b,.doc-p code,.doc-api code { color:var(--nv-link); }
+.doc-h h2 small { font-size:12px; }
+.doc-narrow,.doc-settings,.doc-sheet:not(.is-open) { display:none; }
+.doc-sheet { place-items:stretch start; padding:0; }
+.doc-sheet .nv-side { display:flex; width:min(312px,90vw); margin:8px; background:white; }
+#docClose { position:absolute; top:18px; right:12px; }
+#docEmpty { padding:16px; }
+#docOptions { white-space:nowrap; }
+.doc-side-card a { display:flex; justify-content:space-between; padding:0; }
+#docOptions .nv-seg button { padding:0 10px; }
+#docOptions .nv-seg button.is-active { color:var(--nv-link); }
+#docOptions .nv-seg { flex:none; }
+@media(max-width:1260px){#docOptions .nv-user,#docOptions .nv-divider-v { display:none; }}
+@media(max-width:1100px){.doc-narrow { display:inline-flex; }.nv-shell { grid-template-columns:minmax(0,1fr); }}
+@media(max-width:960px) {
+  .doc-settings { display:inline-flex; }
+  #docOptions { display:none; }
+  #docOptions.is-open { position:absolute; display:flex; flex-wrap:wrap; padding:16px; gap:12px; top:calc(100% + 8px); right:0; width:min(335px,calc(100vw - 24px)); border-radius:16px; background:white; box-shadow:var(--nv-sh-3); }
+  #docOptions .nv-seg button { padding:0 7px; }
+}
+
+</style>
+</head>
+<body class="nv-root">
+<div class="nv-backdrop"><i></i><i></i><i></i></div>
+
+<div class="nv-shell">
+  <!-- ============ 侧栏 ============ -->
+  <aside class="nv-side" id="catalog" aria-label="组件目录"><button class="nv-btn nv-btn-icon doc-narrow" id="docClose" aria-label="关闭目录"><i data-nv-icon="x"></i></button>
+    <div class="nv-brand">
+      <div class="nv-brand-logo"><span><b>N</b><b>UI</b></span></div>
+      <div><strong>Nova UI</strong><small>后台设计规范 · v0.2</small></div>
+    </div>
+    <div style="padding: 0 14px 6px">
+      <label class="nv-input-wrap">
+        <i data-nv-icon="search"></i>
+        <input class="nv-input" id="docSearch" aria-label="搜索组件" placeholder="搜索组件" data-nv-hotkey="k">
+        <kbd>⌘K</kbd>
+      </label>
+    </div>
+    <p id="docEmpty" role="status" hidden>没有匹配的组件</p><nav class="nv-nav" id="docNav"></nav>
+    <div class="nv-side-foot">
+      <div class="doc-side-card"><b>交互演示</b><a class="nv-btn nv-btn-text" href="../index.html">打开教务工作台 <i data-nv-icon="chevronRight"></i></a></div>
+    </div>
+  </aside>
+
+
+  <!-- ============ 主区 ============ -->
+  <main class="nv-main">
+    <header class="nv-topbar">
+      <div class="nv-topbar-l">
+        <button class="nv-btn nv-btn-soft doc-narrow" id="docMenu" aria-controls="catalog" aria-expanded="false"><i data-nv-icon="layout"></i>目录</button>
+        <div class="nv-crumb">
+          <span class="nv-crumb-ic"><i data-nv-icon="layers"></i></span>
+          <ol><li><a href="#top">Nova UI</a></li><li><span id="docCrumbGroup">开始</span></li><li id="docCrumbCur">快速接入</li></ol>
+        </div>
+      </div>
+      <button class="nv-btn nv-btn-soft doc-settings" aria-expanded="false" aria-controls="docOptions"><i data-nv-icon="settings"></i>设置</button>
+      <div class="nv-topbar-r" id="docOptions">
+        <span class="nv-muted" style="font-size:12px">品牌色</span>
+        <div class="nv-seg doc-presets" id="docPresets">
+          <button class="is-active" data-value="sky" style="--a:#0ea5e9;--b:#6366f1"><i></i>天青</button>
+          <button data-value="rail" style="--a:#1d4ed8;--b:#0891b2"><i></i>铁道蓝</button>
+          <button data-value="jade" style="--a:#00847a;--b:#115e59"><i></i>翡翠</button>
+          <button data-value="violet" style="--a:#8b5cf6;--b:#ec4899"><i></i>绛紫</button>
+        </div>
+        <span class="nv-divider-v"></span>
+        <button type="button" class="na-motion" id="docMotion" data-motion-cycle aria-label="切换动效"></button>
+        <span class="nv-divider-v"></span>
+        <a class="nv-user" style="color:inherit;text-decoration:none" href="https://github.com/night-k/nova-ui" target="_blank" rel="noopener" title="在 GitHub 查看源码"><img width="32" height="32" src="../assets/nova.svg" alt=""><div><strong>Elliott</strong><small>@night-k</small></div></a>
+      </div>
+    </header>
+
+    <div class="nv-content" id="top">
+      <div class="doc-wrap">
+
+        <!-- 封面 -->
+        <div class="nv-hero nv-reveal">
+          <div>
+            <span class="nv-hero-tag"><span class="nv-pulse"></span>Nova UI · v0.2 · Elliott</span>
+            <h1>Nova UI <span class="nv-shine-text">桌面端组件库</span></h1>
+            <p>从一张课程表到一条审批流。用原生 HTML、CSS 和 JavaScript 构建管理界面，切换主题与动效，展开示例即可查看代码。</p>
+            <div class="nv-hero-actions">
+              <a class="nv-btn nv-btn-white" href="#button"><i data-nv-icon="grid"></i>浏览组件</a>
+              <a class="nv-btn nv-btn-ghost-w" href="#quickstart"><i data-nv-icon="zap"></i>快速接入</a>
+              <a class="nv-btn nv-btn-ghost-w" href="courses.html"><i data-nv-icon="book"></i>课程管理示例</a>
+            </div>
+            <div class="nv-hero-meta">
+              <div><b id="docCountComp">0</b>示例专题</div>
+              <div><b id="docCountIcon">0</b>图标</div>
+              <div><b>2</b>基础文件</div>
+              <div><b>0</b>第三方依赖</div>
+            </div>
+          </div>
+          <div class="nv-stack-scene" data-nv-stack="60,92,74,120,84,140,100,70,110">
+            <div class="nv-float-chip" style="left:4px;top:18px"><i class="nv-ic" data-nv-icon="layers"></i><span>Tokens</span><b>60+</b></div>
+            <div class="nv-float-chip" style="right:0;bottom:16px;animation-delay:-2s"><i class="nv-ic" data-nv-icon="cube"></i><span>3D</span><b>CSS</b></div>
+          </div>
+        </div>
+
+        <!-- 快速接入 -->
+        <section class="nv-card doc-sec nv-reveal" id="quickstart" data-group="开始" data-title="快速接入">
+          <div class="doc-h"><h2>快速接入<small>Quick Start</small></h2></div>
+          <p class="doc-p">引入 <code>nova.css</code> 与 <code>nova.js</code>，给顶层容器加 <code>nv-root</code>。类名统一 <code>nv-</code> 前缀，状态统一 <code>is-*</code>，行为统一 <code>data-nv-*</code>。动态插入的内容调用 <code>Nova.init(容器)</code>。教务扩展按需加载 <code>academic.js</code>。</p>
+          <template class="doc-src"><!-- 1. 引入 -->
+<link rel="stylesheet" href="nova.css">
+<script src="nova.js"></script>
+
+<!-- 2. 换品牌色（可选）：只需覆盖两个变量，其余颜色自动推导 -->
+<style>:root { --nv-primary: #1d4ed8; --nv-primary-2: #0891b2; }</style>
+
+<!-- 3. 使用：顶层容器（通常就是 body）加 nv-root -->
+<div class="nv-root">
+  <button class="nv-btn nv-btn-primary"><i data-nv-icon="plus"></i>新建</button>
+</div>
+
+<!-- 4. JS API -->
+<script>
+  Nova.toast({ title: '保存成功', desc: '数据已更新', type: 'success' });
+  Nova.confirm({ title: '确认删除？', type: 'danger' }).then(ok => {});
+  Nova.init(document.body);
+  Nova.setMotion('standard');  // enhanced / standard / off
+  document.addEventListener('nv:change', e => console.log(e.detail.value));
+</script></template>
+          <table class="doc-api">
+            <tr><th style="width:180px">约定</th><th>说明</th></tr>
+            <tr><td><code>.nv-success</code> …</td><td>语义色类（success / warning / danger / info / neutral / primary），可挂在 Tag、Status、Alert、Tile 等任何使用 <code>--c</code> 的组件上</td></tr>
+            <tr><td><code>data-nv-icon</code></td><td>写 <code>&lt;i data-nv-icon="name"&gt;&lt;/i&gt;</code> 自动替换为线性 SVG 图标，保留 class</td></tr>
+            <tr><td><code>.nv-reveal</code></td><td>增强模式进入视口时 3D 上浮入场；<code>--nv-d</code> 控制延迟做错落</td></tr>
+            <tr><td><code>nv-no-motion</code></td><td>挂在 html 上关闭全部动画；系统开启「减少动态效果」时自动生效</td></tr>
+          </table>
+        </section>
+
+        <!-- ================= 设计基础 ================= -->
+        <div class="doc-group">设计基础 FOUNDATION</div>
+
+        <section class="nv-card doc-sec nv-reveal" id="color" data-group="设计基础" data-title="色彩">
+          <div class="doc-h"><h2>色彩<small>Color</small></h2></div>
+          <p class="doc-p">品牌色由 <code>--nv-primary</code> 与 <code>--nv-primary-2</code> 组成渐变，浅色底、描边、发光等派生色全部用 <code>color-mix</code> 自动推导。审核中跟随主题色，成功、待办、驳回和草稿保持各自的语义色。</p>
+          <div class="doc-demo" data-nocode>
+            <div class="doc-sub">品牌</div>
+            <div class="doc-swatches">
+              <div class="doc-sw" style="--c:var(--nv-primary)"><i></i><div><b>Primary</b><code>--nv-primary</code></div></div>
+              <div class="doc-sw" style="--c:var(--nv-primary-2)"><i></i><div><b>Primary 2</b><code>--nv-primary-2</code></div></div>
+              <div class="doc-sw" style="--c:var(--nv-grad)"><i></i><div><b>Gradient</b><code>--nv-grad</code></div></div>
+              <div class="doc-sw" style="--c:var(--nv-primary-soft)"><i></i><div><b>Soft</b><code>--nv-primary-soft</code></div></div>
+              <div class="doc-sw" style="--c:var(--nv-grad-soft)"><i></i><div><b>Gradient Soft</b><code>--nv-grad-soft</code></div></div>
+            </div>
+            <div class="doc-sub">语义</div>
+            <div class="doc-swatches">
+              <div class="doc-sw" style="--c:var(--nv-success)"><i></i><div><b>Success 通过</b><code>--nv-success</code></div></div>
+              <div class="doc-sw" style="--c:var(--nv-warning)"><i></i><div><b>Warning 待办</b><code>--nv-warning</code></div></div>
+              <div class="doc-sw" style="--c:var(--nv-danger)"><i></i><div><b>Danger 驳回</b><code>--nv-danger</code></div></div>
+              <div class="doc-sw" style="--c:var(--nv-primary)"><i></i><div><b>Primary 审核中</b><code>--nv-primary</code></div></div>
+              <div class="doc-sw" style="--c:var(--nv-info)"><i></i><div><b>Info 信息</b><code>--nv-info</code></div></div>
+              <div class="doc-sw" style="--c:var(--nv-neutral)"><i></i><div><b>Neutral 草稿</b><code>--nv-neutral</code></div></div>
+            </div>
+            <div class="doc-sub">中性</div>
+            <div class="doc-swatches">
+              <div class="doc-sw" style="--c:var(--nv-ink)"><i></i><div><b>标题 Ink</b><code>--nv-ink</code></div></div>
+              <div class="doc-sw" style="--c:var(--nv-ink-2)"><i></i><div><b>正文 Ink 2</b><code>--nv-ink-2</code></div></div>
+              <div class="doc-sw" style="--c:var(--nv-muted)"><i></i><div><b>次要 Muted</b><code>--nv-muted</code></div></div>
+              <div class="doc-sw" style="--c:var(--nv-faint)"><i></i><div><b>占位 Faint</b><code>--nv-faint</code></div></div>
+              <div class="doc-sw" style="--c:var(--nv-bg)"><i></i><div><b>页面背景</b><code>--nv-bg</code></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="typo" data-group="设计基础" data-title="字体排版">
+          <div class="doc-h"><h2>字体排版<small>Typography</small></h2></div>
+          <p class="doc-p">中文使用系统字体栈（苹方 / 微软雅黑），数字使用 <code>--nv-font-num</code>（DIN / Bahnschrift）保证指标对齐。正文基准 13.5px。</p>
+          <div class="doc-demo doc-type" data-nocode>
+            <div><code>--nv-fs-2xl · 28</code><span style="font-size:28px;font-weight:800">教学管理一体化平台</span></div>
+            <div><code>--nv-fs-xl · 22</code><span style="font-size:22px;font-weight:800">页面标题 Page Title</span></div>
+            <div><code>--nv-fs-lg · 18</code><span style="font-size:18px;font-weight:700">弹窗 / 区块标题</span></div>
+            <div><code>--nv-fs-md · 15</code><span style="font-size:15px;font-weight:700">卡片标题 Card Title</span></div>
+            <div><code>--nv-fs · 13.5</code><span>正文：本学期共开设课程 1,286 门，已完成排课 96.4%。</span></div>
+            <div><code>--nv-fs-xs · 12</code><span class="nv-muted" style="font-size:12px">辅助说明、表头、时间戳</span></div>
+            <div><code>--nv-font-num</code><span class="nv-num nv-grad-text" style="font-size:34px;font-weight:700">1,286 · 96.4% · 2026-12-21</span></div>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="space" data-group="设计基础" data-title="间距圆角阴影">
+          <div class="doc-h"><h2>间距 · 圆角 · 阴影<small>Spacing / Radius / Elevation</small></h2></div>
+          <p class="doc-p">4px 基准网格；控件高度 30 / 36 / 42；圆角越大层级越高；阴影带品牌色散射。</p>
+          <div class="doc-demo" data-nocode>
+            <div class="doc-sub">间距 --nv-s1 ~ s8</div>
+            <div class="doc-boxes">
+              <div class="doc-box"><i style="width:4px;height:40px;border-radius:2px"></i>4</div>
+              <div class="doc-box"><i style="width:8px;height:40px;border-radius:2px"></i>8</div>
+              <div class="doc-box"><i style="width:12px;height:40px;border-radius:3px"></i>12</div>
+              <div class="doc-box"><i style="width:16px;height:40px;border-radius:3px"></i>16</div>
+              <div class="doc-box"><i style="width:20px;height:40px;border-radius:4px"></i>20</div>
+              <div class="doc-box"><i style="width:24px;height:40px;border-radius:4px"></i>24</div>
+              <div class="doc-box"><i style="width:32px;height:40px;border-radius:5px"></i>32</div>
+            </div>
+            <div class="doc-sub">圆角 --nv-r-*</div>
+            <div class="doc-boxes">
+              <div class="doc-box"><i style="width:56px;height:56px;border-radius:6px;opacity:.85"></i>xs 6 · 标签</div>
+              <div class="doc-box"><i style="width:56px;height:56px;border-radius:9px;opacity:.85"></i>sm 9 · 小按钮</div>
+              <div class="doc-box"><i style="width:56px;height:56px;border-radius:12px;opacity:.85"></i>12 · 输入框</div>
+              <div class="doc-box"><i style="width:56px;height:56px;border-radius:16px;opacity:.85"></i>md 16 · 区块</div>
+              <div class="doc-box"><i style="width:56px;height:56px;border-radius:22px;opacity:.85"></i>lg 22 · 卡片</div>
+            </div>
+            <div class="doc-sub">阴影 --nv-sh-*</div>
+            <div class="doc-boxes" style="gap:28px">
+              <div class="doc-box"><span style="box-shadow:var(--nv-sh-1)"></span>sh-1 · 控件</div>
+              <div class="doc-box"><span style="box-shadow:var(--nv-sh-2)"></span>sh-2 · 卡片</div>
+              <div class="doc-box"><span style="box-shadow:var(--nv-sh-3)"></span>sh-3 · 悬浮</div>
+              <div class="doc-box"><span style="box-shadow:var(--nv-glow)"></span>glow · 聚焦</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="motion" data-group="设计基础" data-title="动效">
+          <div class="doc-h"><h2>动效<small>Motion</small></h2><button class="nv-btn nv-btn-soft nv-btn-sm" id="docMotionPlay" style="margin-left:auto"><i data-nv-icon="zap"></i>播放对比</button></div>
+          <p class="doc-p">两条曲线：<code>--nv-ease</code> 用于入场 / 位移，<code>--nv-spring</code> 用于可交互反馈（带轻微回弹）。时长三档 .14 / .28 / .56s。点击顶栏动效图标循环切换。「2D」关闭动画，「标」保留标准交互反馈，「3D」增强投影、立体跟随和弹性反馈。支持系统「减少动态效果」。</p>
+          <div class="doc-demo" data-nocode>
+            <div class="doc-motion" id="docMotionBox">
+              <div><code>--nv-ease · 入场</code><div class="doc-track" style="--e:var(--nv-ease)"><i></i></div></div>
+              <div><code>--nv-spring · 反馈</code><div class="doc-track" style="--e:var(--nv-spring)"><i></i></div></div>
+              <div><code>linear · 对照</code><div class="doc-track" style="--e:linear"><i></i></div></div>
+            </div>
+            <div class="doc-sub">微交互清单</div>
+            <table class="doc-api">
+              <tr><th style="width:160px">效果</th><th style="width:220px">触发</th><th>用法</th></tr>
+              <tr><td>点击涟漪</td><td>按钮 / 磁贴 / 图标按钮</td><td>自动；其他元素加 <code>data-nv-ripple</code></td></tr>
+              <tr><td>3D 倾斜 + 高光</td><td>增强模式移入</td><td><code>.nv-tilt</code>，强度 <code>data-tilt="0.5"</code></td></tr>
+              <tr><td>光标聚光灯</td><td>增强模式移入</td><td><code>.nv-spot</code></td></tr>
+              <tr><td>扫描线</td><td>增强模式</td><td>卡片内放 <code>&lt;span class="nv-scan"&gt;</code></td></tr>
+              <tr><td>数字滚动</td><td>进入视口</td><td><code>data-nv-count="1286"</code>，小数位 <code>data-dec</code></td></tr>
+              <tr><td>错落入场</td><td>进入视口</td><td><code>.nv-reveal</code> + <code>style="--nv-d:.1s"</code></td></tr>
+            </table>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="icon" data-group="设计基础" data-title="图标">
+          <div class="doc-h"><h2>图标<small>Icon</small></h2></div>
+          <p class="doc-p">24px 网格线性图标，描边 1.9，跟随 <code>currentColor</code>。点击图标复制用法；也可在 JS 中用 <code>Nova.icon('name')</code> 获取 SVG 字符串。</p>
+          <div class="doc-demo" data-nocode><div class="doc-icons" id="docIcons"></div></div>
+        </section>
+
+        <!-- ================= 通用 ================= -->
+        <div class="doc-group">通用 GENERAL</div>
+
+        <section class="nv-card doc-sec nv-reveal" id="button" data-group="通用" data-title="按钮">
+          <div class="doc-h"><h2>按钮<small>Button</small></h2></div>
+          <p class="doc-p">主按钮在指针移入或键盘聚焦时扫光一次，按下有回弹和涟漪反馈。一个区域内主按钮不超过 1 个。</p>
+          <div class="doc-use"><b>何时使用</b><span>主按钮：提交、保存、新建；次按钮：取消、导出；浅色按钮：卡片内辅助操作；危险按钮：删除 / 驳回；文字按钮：表格行内操作。</span></div>
+          <div class="doc-demo">
+            <div class="nv-row">
+              <button class="nv-btn nv-btn-primary"><i data-nv-icon="plus"></i>新建课程</button>
+              <button class="nv-btn"><i data-nv-icon="download"></i>导出</button>
+              <button class="nv-btn nv-btn-soft"><i data-nv-icon="filter"></i>高级筛选</button>
+              <button class="nv-btn nv-btn-danger"><i data-nv-icon="trash"></i>删除</button>
+              <button class="nv-btn nv-btn-text">文字按钮</button>
+              <button class="nv-btn" disabled>禁用</button>
+              <button class="nv-btn nv-btn-primary" data-doc="loading"><i data-nv-icon="send"></i>点我加载</button>
+            </div>
+            <div class="nv-row" style="margin-top:16px">
+              <button class="nv-btn nv-btn-primary nv-btn-lg">大号 42</button>
+              <button class="nv-btn nv-btn-primary">默认 36</button>
+              <button class="nv-btn nv-btn-primary nv-btn-sm">小号 30</button>
+              <button class="nv-btn nv-btn-icon" data-nv-tip="刷新"><i data-nv-icon="refresh"></i></button>
+              <button class="nv-icon-btn nv-badge" data-nv-tip="消息通知"><i data-nv-icon="bell"></i><span class="nv-count">8</span></button>
+              <div class="nv-btn-group">
+                <button class="nv-btn">周</button><button class="nv-btn">月</button><button class="nv-btn">学期</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="tag" data-group="通用" data-title="标签与状态">
+          <div class="doc-h"><h2>标签 · 状态 · 徽标<small>Tag / Status / Badge</small></h2></div>
+          <p class="doc-p">标签表达分类或结果；状态点表达流程进行态（<code>is-live</code> 呼吸）；徽标表达未读数量。颜色统一用语义类。</p>
+          <div class="doc-demo">
+            <div class="nv-row">
+              <span class="nv-tag">必修课</span>
+              <span class="nv-tag nv-success">已通过</span>
+              <span class="nv-tag nv-warning">待审核</span>
+              <span class="nv-tag nv-danger">已驳回</span>
+              <span class="nv-tag nv-primary">审核中</span>
+              <span class="nv-tag nv-neutral">草稿</span>
+              <span class="nv-tag nv-tag-solid nv-tag-round">实心圆角</span>
+              <span class="nv-tag nv-tag-lg nv-info">可关闭<button type="button" class="nv-tag-x" aria-label="移除标签">×</button></span>
+            </div>
+            <div class="nv-row" style="margin-top:16px;--gap:22px">
+              <span class="nv-status nv-success">已归档</span>
+              <span class="nv-status nv-warning is-live">待教研室审核</span>
+              <span class="nv-status nv-danger">已驳回</span>
+              <span class="nv-status nv-primary is-live">学院审核中</span>
+              <span class="nv-row" style="--gap:8px"><span class="nv-pulse"></span>系统运行正常</span>
+              <span class="nv-count">12</span>
+              <span class="nv-badge"><button class="nv-icon-btn"><i data-nv-icon="bell"></i></button><span class="nv-dot"></span></span>
+              <span class="nv-capsule"><i class="nv-ic" data-nv-icon="calendar"></i>2026-2027 学年 第一学期<em>第 16 周</em></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="avatar" data-group="通用" data-title="头像">
+          <div class="doc-h"><h2>头像 · 用户<small>Avatar / User</small></h2></div>
+          <p class="doc-p">无头像时使用姓名首字 + 品牌渐变；头像组悬停单个上浮。</p>
+          <div class="doc-demo">
+            <div class="nv-row" style="--gap:20px">
+              <span class="nv-avatar nv-avatar-sm">王</span>
+              <span class="nv-avatar">李</span>
+              <span class="nv-avatar nv-avatar-lg">张</span>
+              <span class="nv-avatar-group">
+                <span class="nv-avatar">赵</span><span class="nv-avatar" style="background:linear-gradient(135deg,#34d399,#059669)">钱</span><span class="nv-avatar" style="background:linear-gradient(135deg,#fbbf24,#f97316)">孙</span><span class="nv-avatar" style="background:#cbd5e1;color:#334155">+5</span>
+              </span>
+              <div class="nv-user"><span class="nv-avatar">周</span><div><strong>周老师</strong><small>教务处 · 管理员</small></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 布局 ================= -->
+        <div class="doc-group">布局 LAYOUT</div>
+
+        <section class="nv-card doc-sec nv-reveal" id="shell" data-group="布局" data-title="整体框架">
+          <div class="doc-h"><h2>整体框架<small>Shell</small></h2></div>
+          <p class="doc-p">悬浮玻璃侧栏 + 悬浮顶栏 + 内容区。侧栏选中项由渐变指示块弹性滑动；内容滚动后顶栏加深。本文档页即完整示例。</p>
+          <div class="doc-demo" data-nocode>
+            <div class="doc-shell-mini"><div>.nv-side</div><section><div>.nv-topbar</div><div>.nv-content</div></section></div>
+          </div>
+          <template class="doc-src"><div class="nv-root">   <!-- 通常直接加在 body 上 -->
+  <div class="nv-backdrop"><i></i><i></i><i></i></div>   <!-- 蓝图网格 + 漂移光斑 -->
+  <div class="nv-shell">
+    <aside class="nv-side" id="catalog" aria-label="组件目录"><button class="nv-btn nv-btn-icon doc-narrow" id="docClose" aria-label="关闭目录"><i data-nv-icon="x"></i></button>
+      <div class="nv-brand">
+        <div class="nv-brand-logo"><span><b>教</b><b>EDU</b></span></div>
+        <div><strong>教学管理一体化平台</strong><small>教务处</small></div>
+      </div>
+      <nav class="nv-nav">
+        <div class="nv-nav-title">工作台</div>
+        <div class="nv-nav-group is-open">
+          <button class="nv-nav-mod">
+            <span class="nv-nav-ic"><i data-nv-icon="calendar"></i></span>教学运行
+            <i class="nv-nav-chev" data-nv-icon="chevronRight"></i>
+          </button>
+          <div class="nv-nav-subs"><div>
+            <a class="nv-nav-item is-active" href="#">排课管理<span class="nv-count">3</span></a>
+            <a class="nv-nav-item" href="#">调停课</a>
+          </div></div>
+        </div>
+      </nav>
+      <div class="nv-side-foot">…</div>
+    </aside>
+    <main class="nv-main">
+      <header class="nv-topbar">
+        <div class="nv-topbar-l">面包屑</div>
+        <div class="nv-topbar-r">学期胶囊 / 通知 / 用户</div>
+      </header>
+      <div class="nv-content">页面内容</div>
+    </main>
+  </div>
+</div></template>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="card" data-group="布局" data-title="卡片">
+          <div class="doc-h"><h2>卡片<small>Card</small></h2></div>
+          <p class="doc-p">内容卡片以白底和轻阴影为主。增强模式可叠加<code>nv-spot</code> 光标聚光、<code>nv-tilt</code> 3D 倾斜、内部放 <code>nv-scan</code> 扫描线。密集列表用 <code>nv-card-solid</code> 提升性能。</p>
+          <div class="doc-demo">
+            <div class="nv-grid" style="--nv-cols:3">
+              <div class="nv-card nv-spot">
+                <div class="nv-card-head"><div class="nv-card-title">标准卡片 <span class="nv-card-sub">+ 聚光</span></div><button class="nv-btn nv-btn-text nv-btn-sm">更多</button></div>
+                <div class="nv-card-body nv-muted">鼠标在卡片上移动，品牌色光斑跟随光标。</div>
+              </div>
+              <div class="nv-card nv-tilt">
+                <div class="nv-card-head"><div class="nv-card-title">3D 倾斜卡片</div></div>
+                <div class="nv-card-body nv-muted">根据光标位置倾斜，并叠加镜面高光。用于指标卡、入口卡。</div>
+              </div>
+              <div class="nv-card" style="overflow:hidden">
+                <span class="nv-scan"></span>
+                <div class="nv-card-head"><div class="nv-card-title">扫描线卡片</div></div>
+                <div class="nv-card-body nv-muted">增强模式扫描光带，用于实时监控 / 大屏类区块。</div>
+                <div class="nv-card-foot"><button class="nv-btn nv-btn-sm">取消</button><button class="nv-btn nv-btn-primary nv-btn-sm">确定</button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="pagehead" data-group="布局" data-title="页头与工具栏">
+          <div class="doc-h"><h2>页头 · 工具栏<small>Page Header / Toolbar</small></h2></div>
+          <p class="doc-p">列表页标准结构：页头（标题 + 主操作）→ 筛选栏 → 工具栏（切换 / 搜索 / 批量）→ 表格 → 分页。</p>
+          <div class="doc-demo">
+            <div class="nv-page-head">
+              <div><h1>课程标准管理</h1><p>维护各专业课程标准，支持版本对比与审批流转</p></div>
+              <div class="nv-page-actions">
+                <button class="nv-btn"><i data-nv-icon="upload"></i>导入</button>
+                <button class="nv-btn nv-btn-primary"><i data-nv-icon="plus"></i>新建标准</button>
+              </div>
+            </div>
+            <div class="nv-toolbar" style="margin-top:18px">
+              <div class="nv-seg"><button class="is-active">全部</button><button>待审核</button><button>已通过</button><button>已驳回</button></div>
+              <span class="nv-toolbar-spacer"></span>
+              <label class="nv-input-wrap"><i data-nv-icon="search"></i><input class="nv-input nv-input-grow" placeholder="搜索课程名称 / 代码"></label>
+              <button class="nv-btn nv-btn-icon" data-nv-tip="刷新"><i data-nv-icon="refresh"></i></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 导航 ================= -->
+        <div class="doc-group">导航 NAVIGATION</div>
+
+        <section class="nv-card doc-sec nv-reveal" id="tabs" data-group="导航" data-title="标签页与分段">
+          <div class="doc-h"><h2>标签页 · 分段控制器<small>Tabs / Segmented</small></h2></div>
+          <p class="doc-p">标签页下划线、分段控制器白色滑块均弹性跟随。标签页用 <code>data-target</code> 关联面板；切换时触发 <code>nv:change</code> 事件。</p>
+          <div class="doc-use"><b>何时使用</b><span>标签页：同一对象的不同内容面（基本信息 / 审批记录 / 附件）。分段：同一列表的快速过滤（3~5 项）。</span></div>
+          <div class="doc-demo">
+            <div class="nv-tabs">
+              <button class="nv-tab is-active" data-target="#tp1">基本信息</button>
+              <button class="nv-tab" data-target="#tp2">审批记录<span class="nv-count">3</span></button>
+              <button class="nv-tab" data-target="#tp3">附件材料</button>
+            </div>
+            <div class="nv-tab-panels" style="padding-top:14px">
+              <div id="tp1" class="is-active nv-muted">面板一：课程基本信息内容区。</div>
+              <div id="tp2" class="nv-muted">面板二：审批记录内容区。</div>
+              <div id="tp3" class="nv-muted">面板三：附件材料内容区。</div>
+            </div>
+            <div class="nv-row" style="margin-top:20px">
+              <div class="nv-seg"><button class="is-active">全部 24</button><button>待我审批 8</button><button>我发起的</button><button>已完成</button></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="crumb" data-group="导航" data-title="面包屑与分页">
+          <div class="doc-h"><h2>面包屑 · 分页<small>Breadcrumb / Pagination</small></h2></div>
+          <p class="doc-p">面包屑末级即页面标题，放在顶栏左侧；分页当前页用渐变高亮，翻页触发 <code>nv:page</code>，调整条数触发 <code>nv:size</code> 并回到首页，均返回数字 page、size、total。</p>
+          <div class="doc-demo">
+            <div class="nv-crumb">
+              <span class="nv-crumb-ic"><i data-nv-icon="book"></i></span>
+              <ol><li><a href="#">教学资源</a></li><li><a href="#">课程建设</a></li><li>课程标准管理</li></ol>
+            </div>
+            <div class="nv-pager" style="margin-top:20px">
+              <span class="nv-pager-total">共 <b class="nv-num">128</b> 条</span>
+              <button data-step="-1" disabled><i class="nv-ic" data-nv-icon="chevronLeft"></i></button>
+              <button class="is-active">1</button><button>2</button><button>3</button><button>4</button><span>…</span><button>13</button>
+              <button data-step="1"><i class="nv-ic" data-nv-icon="chevronRight"></i></button>
+              <select class="nv-input" style="width:104px;height:32px"><option>10 条/页</option><option>20 条/页</option><option>50 条/页</option></select>
+            </div>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="dropdown" data-group="导航" data-title="下拉菜单与提示">
+          <div class="doc-h"><h2>下拉菜单 · 文字提示<small>Dropdown / Tooltip</small></h2></div>
+          <p class="doc-p">下拉菜单从触发点模糊渐显展开、选项依次入场，悬停/当前项带左侧指示条，点击外部或 Esc 关闭；任何元素加 <code>data-nv-tip</code> 即有提示。</p>
+          <div class="doc-demo">
+            <div class="nv-row" style="--gap:16px">
+              <div class="nv-dropdown">
+                <button class="nv-btn" data-nv-dropdown-toggle>更多操作<i data-nv-icon="chevronDown"></i></button>
+                <div class="nv-menu">
+                  <button class="nv-menu-item"><i data-nv-icon="eye"></i>查看详情</button>
+                  <button class="nv-menu-item"><i data-nv-icon="edit"></i>编辑<kbd>⌘E</kbd></button>
+                  <button class="nv-menu-item"><i data-nv-icon="copy"></i>复制为新版本</button>
+                  <hr>
+                  <button class="nv-menu-item is-danger"><i data-nv-icon="trash"></i>删除</button>
+                </div>
+              </div>
+              <button class="nv-btn" data-nv-tip="最近更新：2026-12-20 16:30">悬停显示提示</button>
+              <span class="nv-tag nv-primary" data-nv-tip="等待学院教学院长审核">审核中</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="tree" data-group="导航" data-title="树形结构">
+          <div class="doc-h"><h2>树形结构<small>Tree</small></h2></div>
+          <p class="doc-p">点击分组展开或收起，点击末级节点切换选中项。方向键上下移动，回车确认。监听 <code>nv:change</code> 可读取选中路径。</p>
+          <div class="doc-demo">
+            <div class="nv-tree" style="max-width:320px">
+              <details open><summary>机电工程学院</summary>
+                <details open><summary>机电一体化技术</summary>
+                  <button type="button" class="nv-tree-leaf is-active">2024 级 1 班</button>
+                  <button type="button" class="nv-tree-leaf">2024 级 2 班</button>
+                </details>
+                <details><summary>工业机器人技术</summary><button type="button" class="nv-tree-leaf">2025 级 1 班</button></details>
+              </details>
+              <details><summary>轨道交通学院</summary><button type="button" class="nv-tree-leaf">城市轨道交通运营管理</button></details>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 数据录入 ================= -->
+        <div class="doc-group">数据录入 DATA ENTRY</div>
+
+        <section class="nv-card doc-sec nv-reveal" id="form" data-group="数据录入" data-title="表单">
+          <div class="doc-h"><h2>表单<small>Form</small></h2></div>
+          <p class="doc-p">默认两列栅格（<code>--nv-cols</code> 可改）；<code>select.nv-input</code> 自动替换为自定义下拉（保留原生值与 change 事件，支持↑↓ Enter Esc，空间不足时向上展开），需要原生控件时加 <code>data-native</code>；必填用 <code>is-required</code>；校验失败给字段加 <code>is-error</code>，输入框会抖动并显示错误说明。</p>
+          <div class="doc-demo">
+            <div class="nv-form">
+              <div class="nv-field"><label class="nv-label is-required">课程名称</label><input class="nv-input" value="机械制图与 CAD"></div>
+              <div class="nv-field"><label class="nv-label is-required">课程类型</label><select class="nv-input"><option>专业核心课</option><option>公共基础课</option></select></div>
+              <div class="nv-field is-error"><label class="nv-label is-required">课程代码</label><input class="nv-input" value="JD-01" pattern="[A-Za-z]{2}[0-9]{4}" data-error="课程代码格式应为 2 位字母 + 4 位数字"><span class="nv-error-msg">课程代码格式应为 2 位字母 + 4 位数字</span></div>
+              <div class="nv-field"><label class="nv-label">学时</label>
+                <div class="nv-input-group"><input class="nv-input" value="64"><span class="nv-addon">学时</span></div>
+                <span class="nv-help">理论 + 实践总学时</span>
+              </div>
+              <div class="nv-field"><label class="nv-label">负责教师</label><label class="nv-input-wrap"><i data-nv-icon="user"></i><input class="nv-input" placeholder="输入姓名搜索"></label></div>
+              <div class="nv-field"><label class="nv-label">开课学院</label><input class="nv-input" value="机电工程学院" disabled></div>
+              <div class="nv-field nv-field-full"><label class="nv-label">课程简介</label><textarea class="nv-input" maxlength="500" placeholder="不超过 500 字"></textarea></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="choice" data-group="数据录入" data-title="选择类控件">
+          <div class="doc-h"><h2>选择类控件<small>Checkbox / Radio / Switch / Slider / Stepper</small></h2></div>
+          <p class="doc-p">勾选使用弹性缩放；开关按住时把手拉伸；单选卡片用于重要选项（带说明）。全部基于原生 input，可直接绑定表单。</p>
+          <div class="doc-demo">
+            <div class="doc-cols">
+              <div>
+                <div class="doc-sub">多选 / 单选 / 开关</div>
+                <div class="nv-choices">
+                  <label class="nv-check"><input type="checkbox" checked><span></span>理论教学</label>
+                  <label class="nv-check"><input type="checkbox"><span></span>实训教学</label>
+                  <label class="nv-check"><input type="checkbox" disabled><span></span>禁用</label>
+                </div>
+                <div class="nv-choices">
+                  <label class="nv-radio"><input type="radio" name="r1" checked><span></span>考试</label>
+                  <label class="nv-radio"><input type="radio" name="r1"><span></span>考查</label>
+                </div>
+                <div class="nv-choices">
+                  <label class="nv-switch"><input type="checkbox" checked><i></i>开放选课</label>
+                  <label class="nv-switch"><input type="checkbox"><i></i>启用预警</label>
+                </div>
+              </div>
+              <div>
+                <div class="doc-sub">滑块 / 步进器</div>
+                <div class="nv-row" style="justify-content:space-between"><span class="nv-muted" style="font-size:12px">及格线</span><b class="nv-num"><span id="rv">60</span> 分</b></div>
+                <input type="range" class="nv-range" min="0" max="100" value="60" data-output="#rv">
+                <div class="nv-row" style="margin-top:14px">
+                  <div class="nv-stepper">
+                    <button data-step="-1"><i data-nv-icon="minus"></i></button>
+                    <input type="number" value="48" min="0" max="128">
+                    <button data-step="1"><i data-nv-icon="plus"></i></button>
+                  </div>
+                  <span class="nv-muted" style="font-size:12px">班级容量</span>
+                </div>
+              </div>
+            </div>
+            <div class="doc-sub" style="margin-top:20px">单选卡片</div>
+            <div class="nv-grid" style="--nv-cols:3;--gap:12px">
+              <label class="nv-radio nv-radio-card"><input type="radio" name="rc" checked><span></span><b>统一排课</b><small>由教务处集中编排</small></label>
+              <label class="nv-radio nv-radio-card"><input type="radio" name="rc"><span></span><b>学院自排</b><small>学院提交后教务处审核</small></label>
+              <label class="nv-radio nv-radio-card"><input type="radio" name="rc"><span></span><b>混合模式</b><small>公共课统排，专业课自排</small></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="filter" data-group="数据录入" data-title="筛选栏">
+          <div class="doc-h"><h2>筛选栏<small>Filter Bar</small></h2></div>
+          <p class="doc-p">自适应栅格；收起状态（<code>is-collapsed</code>）仅显示前 3 个条件，点「展开」查看全部。条件换行时操作区靠右。</p>
+          <div class="doc-demo">
+            <div class="nv-filter is-collapsed">
+              <div class="nv-field"><label class="nv-label">学年学期</label><select class="nv-input"><option>2026-2027-1</option><option>2025-2026-2</option></select></div>
+              <div class="nv-field"><label class="nv-label">开课学院</label><select class="nv-input"><option>全部</option><option>机电工程学院</option></select></div>
+              <div class="nv-field"><label class="nv-label">审核状态</label><select class="nv-input"><option>全部</option><option>待审核</option></select></div>
+              <div class="nv-field"><label class="nv-label">课程类型</label><select class="nv-input"><option>全部</option></select></div>
+              <div class="nv-field"><label class="nv-label">负责教师</label><input class="nv-input" placeholder="请输入"></div>
+              <div class="nv-filter-actions">
+                <button class="nv-btn nv-btn-text nv-filter-toggle"><span>展开</span><i data-nv-icon="chevronDown"></i></button>
+                <button class="nv-btn" data-nv-reset>重置</button>
+                <button class="nv-btn nv-btn-primary" data-nv-query><i data-nv-icon="search"></i>查询</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="upload" data-group="数据录入" data-title="上传">
+          <div class="doc-h"><h2>上传<small>Upload</small></h2></div>
+          <p class="doc-p">拖拽时图标上浮弹跳。紧跟一个 <code>.nv-upload-list</code> 即自动生成文件列表与进度（仅前端演示）；业务侧监听 <code>nv:files</code> 自行上传。</p>
+          <div class="doc-demo">
+            <label class="nv-upload">
+              <input type="file" multiple accept=".pdf,.docx,.xlsx" data-nv-limit="20971520">
+              <span class="nv-upload-ic"><i data-nv-icon="upload"></i></span>
+              <b>拖拽文件到此处，或点击上传</b>
+              <small>支持 PDF / DOCX / XLSX，单个不超过 20MB</small>
+            </label>
+            <div class="nv-upload-list" style="margin-top:12px"></div>
+          </div>
+        </section>
+
+        <!-- ================= 数据展示 ================= -->
+        <div class="doc-group">数据展示 DATA DISPLAY</div>
+
+        <section class="nv-card doc-sec nv-reveal" id="kpi" data-group="数据展示" data-title="指标卡">
+          <div class="doc-h"><h2>指标卡<small>KPI Card</small></h2></div>
+          <p class="doc-p">工作台首屏核心指标：数字滚动 + 走势线绘制 + 3D 倾斜。主色通过 <code>--c</code>（图标底色）与 <code>--cs</code>（投影）自定义。</p>
+          <div class="doc-demo">
+            <div class="nv-grid" style="--nv-cols:4">
+              <div class="nv-card nv-kpi nv-tilt nv-spot">
+                <div class="nv-kpi-top">
+                  <div><div class="nv-kpi-label">本学期开课</div><div class="nv-kpi-value"><span data-nv-count="1286">0</span><small>门</small></div></div>
+                  <span class="nv-kpi-icon"><i data-nv-icon="book"></i></span>
+                </div>
+                <div class="nv-kpi-foot"><span class="nv-trend is-up">↑ 12.4%</span><span>较上学期</span></div>
+                <div class="nv-spark" data-nv-spark="8,12,10,16,14,20,18,24" data-color="#0ea5e9"></div>
+              </div>
+              <div class="nv-card nv-kpi nv-tilt nv-spot" style="--c:linear-gradient(135deg,#34d399,#059669);--cs:rgba(16,185,129,.6)">
+                <div class="nv-kpi-top">
+                  <div><div class="nv-kpi-label">排课完成率</div><div class="nv-kpi-value"><span data-nv-count="96.4" data-dec="1">0</span><small>%</small></div></div>
+                  <span class="nv-kpi-icon"><i data-nv-icon="calendar"></i></span>
+                </div>
+                <div class="nv-kpi-foot"><span class="nv-trend is-up">↑ 3.1%</span><span>较上周</span></div>
+                <div class="nv-spark" data-nv-spark="40,52,60,58,70,82,90,96" data-color="#10b981"></div>
+              </div>
+              <div class="nv-card nv-kpi nv-tilt nv-spot" style="--c:linear-gradient(135deg,#fbbf24,#f97316);--cs:rgba(245,158,11,.6)">
+                <div class="nv-kpi-top">
+                  <div><div class="nv-kpi-label">待我审批</div><div class="nv-kpi-value"><span data-nv-count="23">0</span><small>件</small></div></div>
+                  <span class="nv-kpi-icon"><i data-nv-icon="stamp"></i></span>
+                </div>
+                <div class="nv-kpi-foot"><span class="nv-trend">↓ 5</span><span>较昨日 · 4 件今日到期</span></div>
+                <div class="nv-spark" data-nv-spark="30,28,34,26,30,24,27,23" data-color="#f59e0b"></div>
+              </div>
+              <div class="nv-card nv-kpi nv-tilt nv-spot" style="--c:linear-gradient(135deg,#a78bfa,#6366f1);--cs:rgba(99,102,241,.6)">
+                <div class="nv-kpi-top">
+                  <div><div class="nv-kpi-label">调停课申请</div><div class="nv-kpi-value"><span data-nv-count="57">0</span><small>次</small></div></div>
+                  <span class="nv-kpi-icon"><i data-nv-icon="swap"></i></span>
+                </div>
+                <div class="nv-kpi-foot"><span class="nv-trend">↑ 8</span><span>较上月同期</span></div>
+                <div class="nv-spark" data-nv-spark="12,18,14,22,30,26,40,57" data-color="#6366f1"></div>
+              </div>
+            </div>
+            <div class="doc-sub" style="margin-top:20px">轻量统计 .nv-stat</div>
+            <div class="nv-row" style="--gap:40px">
+              <div class="nv-stat"><b data-nv-count="342">0</b><span>授课教师</span></div>
+              <div class="nv-stat"><b data-nv-count="18650">0</b><span>在校学生</span></div>
+              <div class="nv-stat"><b class="nv-grad-text" data-nv-count="92.7" data-dec="1">0</b><span>到课率 %</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="table" data-group="数据展示" data-title="表格">
+          <div class="doc-h"><h2>表格<small>Table</small></h2></div>
+          <p class="doc-p">与高级数据表格共用操作列、排序图标与批量工具栏。点击课程或学时表头排序，勾选课程可批量审核或导出。</p>
+          <div class="doc-demo">
+            <div class="nv-toolbar nv-list-tools na-tools">
+              <a class="nv-btn nv-btn-soft" href="courses.html">打开完整课程管理</a>
+              <div class="nv-bulk nv-selection" data-nv-bulk="#demoTable">
+                <strong>已选 <b data-nv-bulk-count>0</b> 项</strong>
+                <button class="nv-btn nv-btn-sm" data-action="review"><i data-nv-icon="stamp"></i>批量审核</button>
+                <button class="nv-btn nv-btn-text nv-btn-sm" data-action="clear" data-nv-bulk-clear>取消选择</button>
+              </div>
+              <button class="nv-btn" data-action="export"><i data-nv-icon="download"></i>导出所选</button>
+              <span class="nv-toolbar-spacer"></span>
+              <select id="docDensity" class="nv-input" data-nv-tool="density" aria-label="表格密度"><option value="compact">紧凑</option><option value="standard" selected>标准</option><option value="comfort">舒适</option></select>
+            </div>
+            <div class="nv-table-wrap nv-list-frame">
+              <table class="nv-table nv-list is-animated" data-density="standard" id="demoTable">
+                <colgroup><col style="width:44px"><col><col><col><col style="width:88px"><col style="width:112px"><col style="width:150px"></colgroup>
+                <thead><tr>
+                  <th class="nv-col-check"><label class="nv-check"><input type="checkbox"><span></span></label></th>
+                  <th data-nv-sort>课程</th><th>开课学院</th><th>负责教师</th>
+                  <th data-nv-sort="num" class="nv-col-num">学时</th><th>状态</th><th class="nv-col-act">操作</th>
+                </tr></thead>
+                <tbody>
+                  <tr><td class="nv-col-check"><label class="nv-check"><input type="checkbox"><span></span></label></td><td><div class="nv-cell-main"><b>机械制图与 CAD</b><small>JD1024 · 专业核心课</small></div></td><td>机电工程学院</td><td>王老师</td><td class="nv-col-num">64</td><td><span class="nv-status nv-success">已通过</span></td><td class="nv-col-act"><span class="nv-row-acts"><button type="button" class="nv-tool" data-action="view" aria-label="查看" title="查看课程"><i data-nv-icon="eye"></i></button><button type="button" class="nv-tool" data-action="edit" aria-label="编辑" title="编辑课程"><i data-nv-icon="edit"></i></button></span></td></tr>
+                  <tr><td class="nv-col-check"><label class="nv-check"><input type="checkbox"><span></span></label></td><td><div class="nv-cell-main"><b>轨道交通信号基础</b><small>GD2031 · 专业基础课</small></div></td><td>轨道交通学院</td><td>李老师</td><td class="nv-col-num">48</td><td><span class="nv-status nv-warning is-live">待审核</span></td><td class="nv-col-act"><span class="nv-row-acts"><button type="button" class="nv-tool" data-action="view" aria-label="查看" title="查看课程"><i data-nv-icon="eye"></i></button><i aria-hidden="true"></i><button class="nv-btn nv-btn-text nv-btn-sm" data-action="review">审核</button></span></td></tr>
+                  <tr><td class="nv-col-check"><label class="nv-check"><input type="checkbox"><span></span></label></td><td><div class="nv-cell-main"><b>电工电子技术</b><small>DQ1102 · 公共基础课</small></div></td><td>电气工程学院</td><td>赵老师</td><td class="nv-col-num">72</td><td><span class="nv-status nv-primary is-live">审核中</span></td><td class="nv-col-act"><span class="nv-row-acts"><button type="button" class="nv-tool" data-action="view" aria-label="查看" title="查看课程"><i data-nv-icon="eye"></i></button></span></td></tr>
+                  <tr><td class="nv-col-check"><label class="nv-check"><input type="checkbox"><span></span></label></td><td><div class="nv-cell-main"><b>大学英语（一）</b><small>GG0001 · 公共基础课</small></div></td><td>公共课教学部</td><td>孙老师</td><td class="nv-col-num">32</td><td><span class="nv-status nv-danger">已驳回</span></td><td class="nv-col-act"><span class="nv-row-acts"><button type="button" class="nv-tool" data-action="edit" aria-label="修改" title="修改课程"><i data-nv-icon="edit"></i></button><button type="button" class="nv-tool" data-action="delete" aria-label="删除" title="删除课程"><i data-nv-icon="trash"></i></button></span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="desc" data-group="数据展示" data-title="描述列表">
+          <div class="doc-h"><h2>描述列表 · 分区<small>Descriptions / Section</small></h2></div>
+          <p class="doc-p">详情页 / 抽屉中的只读字段，默认三列；跨列用 <code>nv-span-2</code> / <code>nv-span-all</code>。</p>
+          <div class="doc-demo">
+            <div class="nv-section">
+              <div class="nv-section-title">课程基本信息<a class="nv-link" href="#">编辑</a></div>
+              <div class="nv-desc">
+                <div>课程名称<b>机械制图与 CAD</b></div>
+                <div>课程代码<b class="nv-num">JD1024</b></div>
+                <div>学分 / 学时<b>4 学分 / 64 学时</b></div>
+                <div>开课学院<b>机电工程学院</b></div>
+                <div class="nv-span-2">适用专业<b>机电一体化技术、工业机器人技术、数控技术</b></div>
+                <div class="nv-span-all">课程目标<b>掌握机械图样识读与绘制方法，能使用 CAD 软件完成零件图与装配图绘制。</b></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="timeline" data-group="数据展示" data-title="时间线">
+          <div class="doc-h"><h2>时间线<small>Timeline</small></h2></div>
+          <p class="doc-p">绿色实线和勾标表示已完成，虚线表示待处理。节点状态 <code>is-done</code> / <code>is-current</code>（呼吸）/ <code>is-reject</code>；审批意见用 <code>nv-tl-note</code>。</p>
+          <div class="doc-demo">
+            <ol class="nv-timeline" style="max-width:620px">
+              <li class="nv-tl is-done"><div class="nv-tl-head"><b>王老师 提交申请</b><span class="nv-tl-time">12-18 09:20</span></div></li>
+              <li class="nv-tl is-done"><div class="nv-tl-head"><b>教研室主任 审核</b><span class="nv-tag nv-success">通过</span><span class="nv-tl-time">12-18 14:05</span></div><div class="nv-tl-note">教学内容安排合理，同意。</div></li>
+              <li class="nv-tl is-current"><div class="nv-tl-head"><b>学院教学院长 审核</b><span class="nv-tag nv-primary">审核中</span><span class="nv-tl-time">已等待 2 天</span></div></li>
+              <li class="nv-tl"><div class="nv-tl-head"><b>教务处 备案</b></div></li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="progress" data-group="数据展示" data-title="进度与图表">
+          <div class="doc-h"><h2>进度 · 环形 · 排行<small>Progress / Ring / Bar List</small></h2></div>
+          <p class="doc-p">进度条进入视口时增长，仅进行中的 <code>is-running</code> 进度条带流光；<code>&lt;em&gt;</code> + <code>--t</code> 标记目标线，悬停可查看目标值。环形图带 3D 倾角，只需 <code>data-nv-ring="78.6"</code>。</p>
+          <div class="doc-demo">
+            <div class="doc-cols" style="--n:3;align-items:center">
+              <div class="nv-stack-v" style="--gap:18px">
+                <div><div class="nv-row" style="justify-content:space-between;font-size:12px"><span>教学大纲提交率（目标 80%）</span><b class="nv-num">72%</b></div><div class="nv-progress is-running" role="progressbar" tabindex="0" aria-label="教学大纲提交率" aria-valuenow="72" aria-valuetext="72%，目标 80%" style="--p:72%;--t:80%;margin-top:6px"><i></i><em data-target="80%"></em></div></div>
+                <div><div class="nv-row" style="justify-content:space-between;font-size:12px"><span>成绩录入</span><b class="nv-num">96%</b></div><div class="nv-progress is-success" style="--p:96%;margin-top:6px"><i></i></div></div>
+                <div><div class="nv-row" style="justify-content:space-between;font-size:12px"><span>教材征订</span><b class="nv-num">48%</b></div><div class="nv-progress is-warning" style="--p:48%;margin-top:6px"><i></i></div></div>
+                <div><div class="nv-row" style="justify-content:space-between;font-size:12px"><span>实训课时达标</span><b class="nv-num">23%</b></div><div class="nv-progress is-danger nv-progress-sm" style="--p:23%;margin-top:6px"><i></i></div></div>
+              </div>
+              <div style="display:grid;place-items:center">
+                <div class="nv-ring" data-nv-ring="78.6" data-dec="1" data-label="课程标准覆盖率"></div>
+              </div>
+              <div class="nv-barlist">
+                <div class="nv-barlist-row"><span>机电工程学院</span><div class="nv-progress nv-progress-sm" style="--p:92%"><i></i></div><b>92%</b></div>
+                <div class="nv-barlist-row"><span>轨道交通学院</span><div class="nv-progress nv-progress-sm" style="--p:86%"><i></i></div><b>86%</b></div>
+                <div class="nv-barlist-row"><span>电气工程学院</span><div class="nv-progress nv-progress-sm" style="--p:74%"><i></i></div><b>74%</b></div>
+                <div class="nv-barlist-row"><span>信息工程学院</span><div class="nv-progress nv-progress-sm" style="--p:65%"><i></i></div><b>65%</b></div>
+                <div class="nv-barlist-row"><span>公共课教学部</span><div class="nv-progress nv-progress-sm" style="--p:58%"><i></i></div><b>58%</b></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="file" data-group="数据展示" data-title="文件与折叠">
+          <div class="doc-h"><h2>文件 · 折叠面板<small>File / Collapse</small></h2></div>
+          <p class="doc-p">文件图标按扩展名自动着色（<code>data-ext</code>）；折叠面板基于原生 <code>details</code>。</p>
+          <div class="doc-demo">
+            <div class="doc-cols">
+              <div>
+                <div class="nv-attach"><div class="nv-file"><span class="nv-fext" data-ext="PDF">PDF</span><div class="nv-file-meta"><b>机械制图与CAD-课程标准-v3.pdf</b><small>2.4 MB · 王老师 · 12-18</small></div><button class="nv-btn nv-btn-text nv-btn-sm"><i data-nv-icon="download"></i></button></div></div>
+                <div class="nv-attach"><div class="nv-file"><span class="nv-fext" data-ext="DOCX">DOCX</span><div class="nv-file-meta"><b>授课计划.docx</b><small>318 KB · 12-17</small></div><button class="nv-btn nv-btn-text nv-btn-sm"><i data-nv-icon="download"></i></button></div></div>
+                <div class="nv-attach"><div class="nv-file"><span class="nv-fext" data-ext="XLSX">XLSX</span><div class="nv-file-meta"><b>学时分配表.xlsx</b><small>56 KB · 12-16</small></div><button class="nv-btn nv-btn-text nv-btn-sm"><i data-nv-icon="download"></i></button></div></div>
+              </div>
+              <div>
+                <details class="nv-collapse" open><summary>一、课程性质与定位</summary><div>本课程是机电类专业的专业基础课，前置课程为工程数学。</div></details>
+                <details class="nv-collapse"><summary>二、课程目标</summary><div>知识目标、能力目标、素质目标。</div></details>
+                <details class="nv-collapse"><summary>三、考核方式</summary><div>过程性考核 40% + 期末考试 60%。</div></details>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="empty" data-group="数据展示" data-title="空状态与骨架屏">
+          <div class="doc-h"><h2>空状态 · 骨架屏<small>Empty / Skeleton</small></h2></div>
+          <p class="doc-p">空状态使用 3D 层叠卡片插画并给出下一步操作；列表首次加载用骨架屏代替转圈。</p>
+          <div class="doc-demo">
+            <div class="doc-cols">
+              <div class="nv-section">
+                <div class="nv-empty">
+                  <div class="nv-empty-art"><i></i><i></i><i></i></div>
+                  <b>暂无调停课申请</b>
+                  <small>当前筛选条件下没有数据，可调整条件或新建申请</small>
+                  <button class="nv-btn nv-btn-soft nv-btn-sm"><i data-nv-icon="plus"></i>新建申请</button>
+                </div>
+              </div>
+              <div class="nv-section nv-stack-v" style="--gap:14px">
+                <div class="nv-row"><span class="nv-skel nv-skel-circle" style="width:40px;height:40px"></span><div class="nv-stack-v" style="--gap:8px;flex:1"><span class="nv-skel nv-skel-line" style="width:40%"></span><span class="nv-skel nv-skel-line" style="width:70%"></span></div></div>
+                <span class="nv-skel" style="height:70px"></span>
+                <span class="nv-skel nv-skel-line"></span>
+                <span class="nv-skel nv-skel-line" style="width:60%"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 反馈 ================= -->
+        <div class="doc-group">反馈 FEEDBACK</div>
+
+        <section class="nv-card doc-sec nv-reveal" id="alert" data-group="反馈" data-title="提示条">
+          <div class="doc-h"><h2>提示条<small>Alert</small></h2></div>
+          <p class="doc-p">页面级常驻提示，通过图标和浅色背景区分状态，关闭时向右淡出。</p>
+          <div class="doc-demo">
+            <div class="nv-stack-v" style="--gap:10px">
+              <div class="nv-alert nv-info"><i data-nv-icon="info"></i><div><b>选课将于 12 月 25 日开放</b>请各学院在 12 月 24 日前确认开课计划。</div><button type="button" class="nv-alert-x" aria-label="关闭提示"><i class="nv-ic" data-nv-icon="x"></i></button></div>
+              <div class="nv-alert nv-success"><i data-nv-icon="checkCircle"></i><div><b>排课已发布</b>已发布 1,286 门课程，未检测到冲突。</div><button type="button" class="nv-alert-x" aria-label="关闭提示"><i class="nv-ic" data-nv-icon="x"></i></button></div>
+              <div class="nv-alert nv-warning"><i data-nv-icon="alert"></i><div><b>4 件审批今日到期</b>超时将自动升级至上级审批人。</div><button type="button" class="nv-alert-x" aria-label="关闭提示"><i class="nv-ic" data-nv-icon="x"></i></button></div>
+              <div class="nv-alert nv-danger"><i data-nv-icon="xCircle"></i><div><b>导入失败</b>第 12、37 行课程代码重复，请修正后重新导入。</div><button type="button" class="nv-alert-x" aria-label="关闭提示"><i class="nv-ic" data-nv-icon="x"></i></button></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="toast" data-group="反馈" data-title="消息与确认">
+          <div class="doc-h"><h2>消息 · 确认框<small>Toast / Confirm</small></h2></div>
+          <p class="doc-p">Toast 在顶部居中出现，底部显示倒计时，点击可提前关闭。确认框 <code>Nova.confirm()</code> 返回 Promise，用于删除 / 驳回等不可逆操作。</p>
+          <div class="doc-demo">
+            <div class="nv-row">
+              <button class="nv-btn" data-nv-toast="审核通过|《机械制图与CAD》课程标准已归档|success">成功消息</button>
+              <button class="nv-btn" data-nv-toast="即将超时|还有 4 件审批今日到期|warning">警告消息</button>
+              <button class="nv-btn" data-nv-toast="提交失败|网络异常，请稍后重试|danger">错误消息</button>
+              <button class="nv-btn" data-nv-toast="系统通知|今晚 22:00 进行例行维护|info">普通消息</button>
+              <span class="nv-divider-v"></span>
+              <button class="nv-btn nv-btn-danger" data-doc="confirm"><i data-nv-icon="trash"></i>删除（确认框）</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="modal" data-group="反馈" data-title="弹窗与抽屉">
+          <div class="doc-h"><h2>弹窗 · 抽屉<small>Modal / Drawer</small></h2></div>
+          <p class="doc-p">弹窗从下方 3D 翻起，抽屉从右侧 3D 转入；背景模糊。<code>data-nv-open="#id"</code> 打开，<code>data-nv-close</code> / 点遮罩 / Esc 关闭；不允许点遮罩关闭时给遮罩加 <code>data-static</code>。</p>
+          <div class="doc-use"><b>何时使用</b><span>弹窗：短表单 / 需要聚焦的确认。抽屉：查看详情、审批处理，允许对照背景列表。弹窗 / 抽屉节点放在 body 末尾。</span></div>
+          <div class="doc-demo">
+            <div class="nv-row">
+              <button class="nv-btn nv-btn-primary" data-nv-open="#demoModal"><i data-nv-icon="plus"></i>打开弹窗</button>
+              <button class="nv-btn" data-nv-open="#demoDrawer"><i data-nv-icon="eye"></i>打开抽屉</button>
+            </div>
+          </div>
+          <template class="doc-extra">
+<div class="nv-overlay" id="demoModal">
+  <div class="nv-modal">
+    <div class="nv-modal-head">
+      <h3><span class="nv-crumb-ic" style="width:30px;height:30px"><i data-nv-icon="swap"></i></span>新建调停课申请</h3>
+      <button class="nv-btn nv-btn-text nv-btn-icon" data-nv-close><i data-nv-icon="x"></i></button>
+    </div>
+    <div class="nv-modal-body">
+      <div class="nv-form">
+        <div class="nv-field"><label class="nv-label is-required">课程</label><select class="nv-input"><option>机械制图与 CAD</option></select></div>
+        <div class="nv-field"><label class="nv-label is-required">调整类型</label><select class="nv-input"><option>调课</option><option>停课</option></select></div>
+        <div class="nv-field"><label class="nv-label is-required">原上课时间</label><input class="nv-input" value="第 16 周 周三 3-4 节"></div>
+        <div class="nv-field"><label class="nv-label is-required">调整后时间</label><input class="nv-input" type="datetime-local"></div>
+        <div class="nv-field nv-field-full"><label class="nv-label">原因说明</label><textarea class="nv-input" placeholder="请填写调停课原因"></textarea></div>
+      </div>
+    </div>
+    <div class="nv-modal-foot">
+      <button class="nv-btn" data-nv-close>取消</button>
+      <button class="nv-btn nv-btn-primary" id="docApply"><i data-nv-icon="send"></i>提交审批</button>
+    </div>
+  </div>
+</div>
+
+<div class="nv-overlay is-drawer" id="demoDrawer">
+  <div class="nv-drawer">
+    <div class="nv-modal-head">
+      <h3>调停课申请详情 <span class="nv-status nv-primary is-live">审核中</span></h3>
+      <button class="nv-btn nv-btn-text nv-btn-icon" data-nv-close><i data-nv-icon="x"></i></button>
+    </div>
+    <div class="nv-modal-body">
+      <div class="nv-section">
+        <div class="nv-section-title">申请信息</div>
+        <div class="nv-desc" style="--nv-cols:2">
+          <div>申请人<b>王老师</b></div><div>课程<b>机械制图与 CAD</b></div>
+          <div>原时间<b>第 16 周 周三 3-4 节</b></div><div>新时间<b>第 17 周 周五 1-2 节</b></div>
+        </div>
+      </div>
+      <div class="nv-section">
+        <div class="nv-section-title">审批记录</div>
+        <ol class="nv-timeline">
+          <li class="nv-tl is-done"><div class="nv-tl-head"><b>提交申请</b><span class="nv-tl-time">12-18 09:20</span></div></li>
+          <li class="nv-tl is-current"><div class="nv-tl-head"><b>教研室主任 审核</b><span class="nv-tl-time">等待中</span></div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nv-modal-foot">
+      <button class="nv-btn nv-btn-danger" data-nv-close data-nv-toast="模拟驳回|仅供演示|info">驳回</button>
+      <button class="nv-btn nv-btn-primary" data-nv-close data-nv-toast="模拟审批通过|仅供演示|success"><i data-nv-icon="check"></i>同意</button>
+    </div>
+  </div>
+</div>
+          </template>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="result" data-group="反馈" data-title="结果与加载">
+          <div class="doc-h"><h2>结果页 · 加载<small>Result / Loading</small></h2></div>
+          <p class="doc-p">结果图标弹出 + 勾线绘制 + 光圈扩散；区域加载给容器加 <code>nv-loading</code> 并放入 <code>nv-spin</code>。</p>
+          <div class="doc-demo">
+            <div class="doc-cols" style="--n:3">
+              <div class="nv-section"><div class="nv-result"><div class="nv-result-ic"><i data-nv-icon="check"></i></div><h3>提交成功</h3><p>已推送至教研室主任审核</p><div class="nv-row" style="margin-top:8px"><button class="nv-btn nv-btn-sm">返回列表</button><button class="nv-btn nv-btn-primary nv-btn-sm">查看进度</button></div></div></div>
+              <div class="nv-section"><div class="nv-result is-danger"><div class="nv-result-ic"><i data-nv-icon="x"></i></div><h3>提交失败</h3><p>课程代码与已有课程重复</p><div class="nv-row" style="margin-top:8px"><button class="nv-btn nv-btn-sm">返回修改</button></div></div></div>
+              <div class="nv-section nv-loading" style="min-height:200px"><span class="nv-spin"></span><div class="nv-stack-v" style="--gap:10px"><span class="nv-skel nv-skel-line"></span><span class="nv-skel nv-skel-line" style="width:70%"></span></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 业务组件 ================= -->
+        <div class="doc-group">业务组件 PATTERNS</div>
+
+        <section class="nv-card doc-sec nv-reveal" id="hero" data-group="业务组件" data-title="欢迎横幅">
+          <div class="doc-h"><h2>欢迎横幅 + 3D 数据堆栈<small>Hero</small></h2></div>
+          <p class="doc-p">工作台顶部。右侧三层玻璃板 + 3D 柱状图随鼠标视差转动；柱高由 <code>data-nv-stack</code> 传入（9 个值）。窄屏自动隐藏 3D 区。</p>
+          <div class="doc-demo">
+            <div class="nv-hero">
+              <div>
+                <span class="nv-hero-tag"><span class="nv-pulse"></span>2026-2027 学年 第一学期 · 第 16 周</span>
+                <h1>下午好，周老师 <span class="nv-shine-text">今天有 8 件待办</span></h1>
+                <p>其中 4 件审批今日到期，排课冲突已全部处理。</p>
+                <div class="nv-hero-actions">
+                  <button class="nv-btn nv-btn-white"><i data-nv-icon="stamp"></i>处理待办</button>
+                  <button class="nv-btn nv-btn-ghost-w"><i data-nv-icon="chart"></i>教学运行报告</button>
+                </div>
+                <div class="nv-hero-meta">
+                  <div><b data-nv-count="1286">0</b>开课课程</div>
+                  <div><b data-nv-count="342">0</b>授课教师</div>
+                  <div><b data-nv-count="96.4" data-dec="1">0</b>排课完成 %</div>
+                </div>
+              </div>
+              <div class="nv-stack-scene" data-nv-stack="70,110,84,130,96,150,104,80,120">
+                <div class="nv-float-chip" style="left:0;top:24px"><i class="nv-ic" data-nv-icon="trophy"></i><span>达标率</span><b>96.4%</b></div>
+                <div class="nv-float-chip" style="right:0;bottom:20px;animation-delay:-2s"><i class="nv-ic" data-nv-icon="users"></i><span>到课</span><b>92.7%</b></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="modules" data-group="业务组件" data-title="3D 业务模块">
+          <div class="doc-h"><h2>3D 业务模块<small>Module Tiles</small></h2></div>
+          <p class="doc-p">工作台按模块展示待办数量。悬停或用 Tab 聚焦可查看业务图标浮起效果，点击或按回车选择模块。</p>
+          <div class="doc-use"><b>工作台入口</b><span><code>items</code> 模块数据　<code>columns</code> 每行列数　<code>onSelect</code> 选择回调　<code>setItems()</code> 更新列表</span></div>
+          <div class="doc-demo">
+            <div class="nv-section-title">业务模块</div>
+            <div id="module-grid" role="group" aria-label="业务模块"></div>
+            <script>
+              document.addEventListener('DOMContentLoaded', function () {
+                const modules = Nova.moduleTiles(document.getElementById('module-grid'), {
+                  columns: 4,
+                  items: [
+                    {name:'教学运行', desc:'任务·调停课·督导', icon:'calendar', color:'#0ea5e9', count:29},
+                    {name:'教材管理', desc:'选用·征订·发放', icon:'book', color:'#14b8a6', count:4},
+                    {name:'教研与经费', desc:'项目·评审·报销', icon:'briefcase', color:'#6366f1', count:7},
+                    {name:'竞赛管理', desc:'申报·认定·归档', icon:'trophy', color:'#f59e0b', count:2},
+                    {name:'技能鉴定', desc:'批次·报名·证书', icon:'shield', color:'#10b981'},
+                    {name:'师资与绩效', desc:'画像·培训·业绩', icon:'award', color:'#8b5cf6', count:1},
+                    {name:'学业服务', desc:'课表·考试·成绩', icon:'graduation', color:'#f43f5e'},
+                    {name:'系统管理', desc:'组织·权限·流程', icon:'settings', color:'#64748b'}
+                  ],
+                  onSelect(item) {
+                    Nova.toast({title:item.name, desc:item.desc, type:'info'});
+                  }
+                });
+                // 更新数据时调用 modules.setItems(新的模块数组)。
+              });
+            </script>
+          </div>
+        </section>
+
+
+        <section class="nv-card doc-sec nv-reveal" id="tiles" data-group="业务组件" data-title="3D 快捷入口">
+          <div class="doc-h"><h2>3D 快捷入口<small>Cube Tiles</small></h2></div>
+          <p class="doc-p">适合手工排列少量入口。3D 模式下悬停时卡片上浮，业务图标在卡片上方缓慢漂浮。用 <code>--c</code> 设置主题色，<code>data-nv-cube</code> 指定图标。</p>
+          <div class="doc-demo">
+            <div class="nv-tiles">
+              <button type="button" class="nv-tile" data-nv-toast="排课管理|已选择快捷入口|info" style="--c:#0ea5e9"><span class="nv-cube" data-nv-cube="calendar"></span><b>排课管理</b><small>智能排课 · 冲突检测</small><span class="nv-tile-n">3</span></button>
+              <button type="button" class="nv-tile" data-nv-toast="调停课|已选择快捷入口|info" style="--c:#6366f1"><span class="nv-cube" data-nv-cube="swap"></span><b>调停课</b><small>申请 · 审批 · 通知</small><span class="nv-tile-n">8</span></button>
+              <button type="button" class="nv-tile" data-nv-toast="课程标准|已选择快捷入口|info" style="--c:#10b981"><span class="nv-cube" data-nv-cube="book"></span><b>课程标准</b><small>版本管理 · 对比</small></button>
+              <button type="button" class="nv-tile" data-nv-toast="成绩管理|已选择快捷入口|info" style="--c:#f59e0b"><span class="nv-cube" data-nv-cube="clip"></span><b>成绩管理</b><small>录入 · 审核 · 发布</small></button>
+              <button type="button" class="nv-tile" data-nv-toast="教学质量|已选择快捷入口|info" style="--c:#f43f5e"><span class="nv-cube" data-nv-cube="shield"></span><b>教学质量</b><small>督导 · 评教</small></button>
+              <button type="button" class="nv-tile" data-nv-toast="实习实训|已选择快捷入口|info" style="--c:#8b5cf6"><span class="nv-cube" data-nv-cube="briefcase"></span><b>实习实训</b><small>基地 · 计划 · 考核</small></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="nv-card doc-sec nv-reveal" id="flow" data-group="业务组件" data-title="3D 审批流">
+          <div class="doc-h"><h2>3D 审批流<small>Approval Flow</small></h2><button class="nv-btn nv-btn-soft nv-btn-sm" id="docFlowReplay" style="margin-left:auto"><i data-nv-icon="refresh"></i>重播</button></div>
+          <p class="doc-p">绿色连线和勾标表示已经走过的路径，蓝色表示当前步骤，红色表示驳回，灰色表示待处理。重播时节点沿连线依次点亮，当前节点带环绕高光，增强模式下圆盘立体浮起。简版用 <code>nv-flow-flat</code>。</p>
+          <div class="doc-demo">
+            <div class="nv-flow">
+              <div class="nv-flow-inner">
+                <div class="nv-flow-rail"><i></i></div>
+                <div class="nv-flow-nodes">
+                  <div class="nv-flow-node is-done"><div class="nv-disc"><span><i data-nv-icon="send"></i></span></div><b>教师提交</b><small>王老师 · 12-18</small></div>
+                  <div class="nv-flow-node is-done"><div class="nv-disc"><span><i data-nv-icon="users"></i></span></div><b>教研室审核</b><small>已通过 · 12-18</small></div>
+                  <div class="nv-flow-node is-current"><div class="nv-disc"><span><i data-nv-icon="stamp"></i></span></div><b>学院审核</b><small>审核中 · 已等待 2 天</small></div>
+                  <div class="nv-flow-node"><div class="nv-disc"><span><i data-nv-icon="shield"></i></span></div><b>教务处备案</b><small>待处理</small></div>
+                  <div class="nv-flow-node"><div class="nv-disc"><span><i data-nv-icon="archive"></i></span></div><b>归档</b><small>待处理</small></div>
+                </div>
+              </div>
+            </div>
+            <div class="nv-toolbar" style="margin:16px 0"><b>简版</b><div class="nv-seg" id="flowState"><button class="is-active" data-value="reject">已驳回</button><button data-value="retry">重新提交</button><button data-value="withdraw">已撤回</button></div></div>
+            <div class="nv-flow nv-flow-flat">
+              <div class="nv-flow-inner">
+                <div class="nv-flow-rail"><i></i></div>
+                <div class="nv-flow-nodes">
+                  <div class="nv-flow-node is-done"><div class="nv-disc"><span><i data-nv-icon="send"></i></span></div><b>提交</b><small>王老师 · 12-18 09:20</small></div>
+                  <div class="nv-flow-node is-reject"><div class="nv-disc"><span><i data-nv-icon="x"></i></span></div><b>教研室驳回</b><small>李老师 · 12-18 11:15</small></div>
+                  <div class="nv-flow-node"><div class="nv-disc"><span><i data-nv-icon="stamp"></i></span></div><b>学院审核</b></div>
+                  <div class="nv-flow-node"><div class="nv-disc"><span><i data-nv-icon="archive"></i></span></div><b>归档</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <section class="nv-card doc-sec nv-reveal" id="courses" data-group="教务扩展" data-title="高级数据表格">
+          <div class="doc-h"><h2>高级数据表格</h2><a class="nv-btn nv-btn-soft nv-btn-sm" href="courses.html">独立页面</a><button id="testFail" class="nv-btn nv-btn-sm">模拟加载失败</button></div>
+          <p class="doc-p">宽屏直接展示全部查询条件。点击眼睛查看课程，点击铅笔编辑，勾选多行可批量审核或导出。刷新保留筛选和页码。</p>
+          <div class="doc-use"><b>课程管理</b><span><code>rows</code>　课程对象数组</span></div>
+          <div class="doc-demo"><div data-academic="courses"></div></div>
+          <template class="doc-src"><div id="sample-courses"></div>
+<script>
+  // 在 nova.js 和 academic.js 之后挂载。省略参数时使用样例数据。
+  const host = document.getElementById('sample-courses');
+  Nova.academic.courses(host);
+  Nova.init(host);
+  host.addEventListener('nv:change', e => console.log(e.detail.value));
+</script></template>
+        </section>
+        <section class="nv-card doc-sec nv-reveal" id="dateRange" data-group="教务扩展" data-title="日期、时间与范围">
+          <div class="doc-h"><h2>日期、时间与范围</h2></div>
+          <p class="doc-p">点击输入框打开日历或时分选择面板。支持快捷范围，结束早于开始时保留输入并提示。</p>
+          <div class="doc-use"><b>日程安排</b><span><code>value</code>　start、end、date、time</span></div>
+          <div class="doc-demo"><div data-academic="dateRange"></div></div>
+          <template class="doc-src"><div id="sample-dateRange"></div>
+<script>
+  // 在 nova.js 和 academic.js 之后挂载。省略参数时使用样例数据。
+  const host = document.getElementById('sample-dateRange');
+  Nova.academic.dateRange(host);
+  Nova.init(host);
+  host.addEventListener('nv:change', e => console.log(e.detail.value));
+</script></template>
+        </section>
+        <section class="nv-card doc-sec nv-reveal" id="multi" data-group="教务扩展" data-title="搜索多选下拉">
+          <div class="doc-h"><h2>搜索多选下拉</h2></div>
+          <p class="doc-p">搜索不会清除已选项，取消勾选即可移除。</p>
+          <div class="doc-use"><b>多名教师</b><span><code>items</code>　候选姓名数组</span></div>
+          <div class="doc-demo"><div data-academic="multi"></div></div>
+          <template class="doc-src"><div id="sample-multi"></div>
+<script>
+  // 在 nova.js 和 academic.js 之后挂载。省略参数时使用样例数据。
+  const host = document.getElementById('sample-multi');
+  Nova.academic.multi(host);
+  Nova.init(host);
+  host.addEventListener('nv:change', e => console.log(e.detail.value));
+</script></template>
+        </section>
+        <section class="nv-card doc-sec nv-reveal" id="treeSelect" data-group="教务扩展" data-title="树形选择">
+          <div class="doc-h"><h2>树形选择</h2></div>
+          <p class="doc-p">按学院、专业或班级搜索，选择班级后返回完整路径。支持方向键浏览和回车选择。</p>
+          <div class="doc-use"><b>学院与班级</b><span><code>data</code>　嵌套组织对象</span></div>
+          <div class="doc-demo">
+            <div class="nv-grid" style="--nv-cols:2;--gap:24px">
+              <div><div class="doc-sub">面板选择</div><div data-academic="tree"></div></div>
+              <div><div class="doc-sub">下拉选择</div><div data-academic="tree" data-variant="dropdown"></div></div>
+            </div>
+          </div>
+          <template class="doc-src"><div id="sample-tree"></div>
+<script>
+  // 在 nova.js 和 academic.js 之后挂载。省略参数时使用样例数据。
+  const host = document.getElementById('sample-tree');
+  // 将 dropdown 改为 true 可用于表单下拉选择。
+  Nova.academic.tree(host, {dropdown: false});
+  Nova.init(host);
+  host.addEventListener('nv:change', e => console.log(e.detail.value));
+</script></template>
+        </section>
+        <section class="nv-card doc-sec nv-reveal" id="people" data-group="教务扩展" data-title="人员选择弹窗">
+          <div class="doc-h"><h2>人员选择弹窗</h2></div>
+          <p class="doc-p">按姓名或学院搜索，勾选后在右侧核对名单。取消时保留上一次结果。</p>
+          <div class="doc-use"><b>指定负责人</b><span><code>items</code>　候选姓名　<code>selected</code>　已选姓名　<code>departments</code>　姓名与学院的对应表</span></div>
+          <div class="doc-demo"><div data-academic="people"></div></div>
+          <template class="doc-src"><div id="sample-people"></div>
+<script>
+  // 在 nova.js 和 academic.js 之后挂载。省略参数时使用样例数据。
+  const host = document.getElementById('sample-people');
+  Nova.academic.people(host);
+  Nova.init(host);
+  host.addEventListener('nv:change', e => console.log(e.detail.value));
+</script></template>
+        </section>
+        <section class="nv-card doc-sec nv-reveal" id="importer" data-group="教务扩展" data-title="批量导入与错误反馈">
+          <div class="doc-h"><h2>批量导入与错误反馈</h2></div>
+          <p class="doc-p">拖入课程文件或试用示例，按行查看错误并导出明细。这里仅演示本地校验和导入，课程管理页可将有效行加入草稿。</p>
+          <div class="doc-use"><b>课程导入</b><span><code>onImport</code>　接收有效行的回调</span></div>
+          <div class="doc-demo"><div data-academic="importer" data-example></div></div>
+          <template class="doc-src"><div id="sample-importer"></div>
+<script>
+  // 在 nova.js 和 academic.js 之后挂载。省略参数时使用样例数据。
+  const host = document.getElementById('sample-importer');
+  Nova.academic.importer(host,{showExample:true});
+  Nova.init(host);
+  host.addEventListener('nv:change', e => console.log(e.detail.value));
+</script></template>
+        </section>
+        <section class="nv-card doc-sec nv-reveal" id="preview" data-group="教务扩展" data-title="文件预览">
+          <div class="doc-h"><h2>文件预览</h2></div>
+          <p class="doc-p">选择或拖入多个本地文件，点击文件名切换预览。文件只在本机读取，PDF 由浏览器内置阅读器显示。</p>
+          <div class="doc-use"><b>教务附件</b><span>表格预览前 100 行、前 256 列，XLSX 读取首个工作表</span></div>
+          <div class="doc-demo"><div data-academic="preview" data-samples></div></div>
+          <template class="doc-src"><div id="sample-preview"></div>
+<script>
+  // 省略 showSamples 时，文件列表默认为空。
+  const host = document.getElementById('sample-preview');
+  Nova.academic.preview(host, { showSamples: true });
+  Nova.init(host);
+  host.addEventListener('nv:change', e => console.log(e.detail.value));
+</script></template>
+        </section>
+        <section class="nv-card doc-sec nv-reveal" id="editable" data-group="教务扩展" data-title="可编辑表格">
+          <div class="doc-h"><h2>可编辑表格</h2></div>
+          <p class="doc-p">逐行增加、移除或修改，保存有效行，点还原回到最近一次保存。</p>
+          <div class="doc-use"><b>学时维护</b><span><code>rows</code>　课程名称和学时的二维数组</span></div>
+          <div class="doc-demo"><div data-academic="editable"></div></div>
+          <template class="doc-src"><div id="sample-editable"></div>
+<script>
+  // 在 nova.js 和 academic.js 之后挂载。省略参数时使用样例数据。
+  const host = document.getElementById('sample-editable');
+  Nova.academic.editable(host);
+  Nova.init(host);
+  host.addEventListener('nv:change', e => console.log(e.detail.value));
+</script></template>
+        </section>
+        <section class="nv-card doc-sec nv-reveal" id="schedule" data-group="教务扩展" data-title="教学周与课表">
+          <div class="doc-h"><h2>教学周与课表</h2></div>
+          <p class="doc-p">点击周次跳转教学周，点击课程查看上课时间、教室和教师。示例学期从 2026 年 9 月 7 日开始。</p>
+          <div class="doc-use"><b>课表查看</b><span><code>lessons</code>　week、day、slot、name、room、teacher　·　<code>startDate</code> 首周周一　·　<code>times</code> 节次时间</span></div>
+          <div class="doc-demo"><div data-academic="schedule"></div></div>
+          <template class="doc-src"><div id="sample-schedule"></div>
+<script>
+  // 在 nova.js 和 academic.js 之后挂载。省略参数时使用样例数据。
+  const host = document.getElementById('sample-schedule');
+  Nova.academic.schedule(host);
+  Nova.init(host);
+  host.addEventListener('nv:change', e => console.log(e.detail.value));
+</script></template>
+        </section>
+        <section class="nv-card doc-sec nv-reveal" id="approval" data-group="教务扩展" data-title="审批意见">
+          <div class="doc-h"><h2>审批意见</h2></div>
+          <p class="doc-p">本示例填写意见后选择同意或驳回，返回结果供业务侧处理。</p>
+          <div class="doc-use"><b>审核处理</b><span><code>onSubmit</code>　接收 decision 和 comment 的回调</span></div>
+          <div class="doc-demo"><div data-academic="approval"></div></div>
+          <template class="doc-src"><div id="sample-approval"></div>
+<script>
+  // 在 nova.js 和 academic.js 之后挂载。省略参数时使用样例数据。
+  const host = document.getElementById('sample-approval');
+  Nova.academic.approval(host);
+  Nova.init(host);
+  host.addEventListener('nv:change', e => console.log(e.detail.value));
+</script></template>
+        </section>
+        <section class="nv-card doc-sec nv-reveal" id="transfer" data-group="教务扩展" data-title="穿梭框">
+          <div class="doc-h"><h2>穿梭框</h2></div>
+          <p class="doc-p">按姓名或学院搜索，点击行尾的加减号移入或移出一人。全选只影响当前结果，批量移动会包含筛选外已勾选的人，可撤销上次移动。</p>
+          <div class="doc-use"><b>人员分配</b><span><code>items</code>　候选人数组，selected 设置初值，departments 按姓名提供学院</span></div>
+          <div class="doc-demo"><div data-academic="transfer" data-example></div></div>
+          <template class="doc-src"><div id="sample-transfer"></div>
+<script>
+  // 在 nova.js 和 academic.js 之后挂载。省略参数时使用样例数据。
+  const host = document.getElementById('sample-transfer');
+  Nova.academic.transfer(host,{selected:['王老师','李老师']});
+  Nova.init(host);
+  host.addEventListener('nv:change', e => console.log(e.detail.value));
+</script></template>
+        </section>
+        <section class="nv-card doc-sec nv-reveal" id="history" data-group="教务扩展" data-title="操作记录">
+          <div class="doc-h"><h2>操作记录</h2></div>
+          <p class="doc-p">按日期分组，支持切换时间顺序。在课程详情中可查看审批意见和字段修改前后的值。</p>
+          <div class="doc-use"><b>变更追溯</b><span><code>records</code>　按发生顺序传入时间、经办人和操作，可附操作类型与详情</span></div>
+          <div class="doc-demo"><div data-academic="history"></div></div>
+          <template class="doc-src"><div id="sample-history"></div>
+<script>
+  // 在 nova.js 和 academic.js 之后挂载。省略参数时使用样例数据。
+  const host = document.getElementById('sample-history');
+  Nova.academic.history(host, {records: [
+    ['12-18 09:20','王老师','提交课程标准','submit'],
+    ['12-18 11:15','李老师','驳回','reject','请补充实践学时'],
+    ['12-19 08:35','王老师','调整学时','edit',[['学时',32,48]]],
+    ['12-19 08:40','王老师','重新提交','submit']
+  ]});
+</script></template>
+        </section>
+        <p class="nv-muted" style="text-align:center;font-size:12px;margin:10px 0 0">Nova UI v0.2 · Elliott (@night-k) · 人物、机构和业务数据均为演示样例</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ===== 文档页脚本：在 Nova.init 之前抓取示例源码 ===== */
+(function () {
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function dedent(s) {
+    var lines = s.replace(/^\s*\n/, '').replace(/\s+$/, '').split('\n');
+    var ind = lines.filter(function (l) { return l.trim(); }).map(function (l) { return l.match(/^ */)[0].length; });
+    var m = Math.min.apply(null, ind.length ? ind : [0]);
+    return lines.map(function (l) { return l.slice(m); }).join('\n');
+  }
+  function hl(code) {
+    // 一次匹配标签和属性，避免再次高亮刚生成的 span。
+    return esc(code).replace(/(&lt;\/?)([a-z0-9-]+)| ([a-z-]+)="([^"]*)"/g,
+      function (_, prefix, tag, attr, value) {
+        return tag ? prefix + '<span class="t">' + tag + '</span>'
+          : ' <span class="a">' + attr + '</span>=<span class="s">"' + value + '"</span>';
+      });
+  }
+  function codeBlock(code) {
+    var d = document.createElement('details');
+    d.className = 'doc-code';
+    d.innerHTML = '<summary><i data-nv-icon="form"></i>查看代码</summary><pre><button class="doc-copy">复制</button><code>' + hl(code) + '</code></pre>';
+    d.querySelector('.doc-copy').addEventListener('click', function (e) {
+      e.preventDefault();
+      copySnippet(code);
+    });
+    return d;
+  }
+  async function copySnippet(text) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; }
+    catch {
+      const node = document.createElement('textarea'), current = document.activeElement;
+      node.value=text;node.style.position='fixed';document.body.append(node);node.select();
+      try { ok=document.execCommand('copy'); } catch {}
+      node.remove();current?.focus({preventScroll:true});
+    }
+    Nova.toast(ok?'已复制|代码已复制到剪贴板|success':'复制失败|请选中代码手动复制|warning');
+  }
+  window.copyNovaSnippet=copySnippet;
+  var examples={
+    button:`document.querySelector('[data-doc=loading]').onclick = async function(){
+  this.disabled=true; this.classList.add('is-loading');
+  try { await new Promise(done=>setTimeout(done,1600)); }
+  finally { this.disabled=false; this.classList.remove('is-loading'); }
+};`,
+    toast:`document.querySelector('[data-doc=confirm]').onclick = async ()=>{
+  if(await Nova.confirm({title:'确认删除该课程？',type:'danger'})) Nova.toast('模拟删除完成');
+};`,
+    modal:`document.querySelector('#docApply').onclick = ()=>{
+  if(Nova.validate(document.querySelector('#demoModal'))) Nova.close('#demoModal');
+};`,
+    table:`document.querySelector('#docDensity').addEventListener('change',e=>{
+  document.querySelector('#demoTable').dataset.density=e.target.value;
+});
+Nova.academic.bindTable(document.getElementById('demoTable'));`,
+    filter:`document.querySelector('.nv-filter').addEventListener('nv:query',e=>console.log(e.detail));`
+  };
+  document.querySelectorAll('.doc-sec').forEach(function (sec) {
+    var demo = sec.querySelector('.doc-demo'), src = sec.querySelector('template.doc-src'), extra = sec.querySelector('template.doc-extra');
+    var code = '';
+    var use = { form:'字段校验用 Nova.validate(容器)，失败时聚焦首个错误。',filter:'监听 nv:query 获取 values 和 reset。示例仅反馈查询条件，完整联动见课程管理。',table:'本节演示布局、排序与选择。筛选联动、列设置和翻页见课程管理。',upload:'实际写入由接入方处理。失败时保留原文件并提供重试。',toast:'轻提示用于操作反馈，危险操作请等待 Nova.confirm 返回布尔值。',crumb:'使用 Nova.pager(容器, { total, page, size }) 同步列表状态。',progress:'完成后移除 is-running，任务失败应给出原因和重试入口。' };
+    if (use[sec.id]) demo.insertAdjacentHTML('beforebegin','<div class="doc-use"><b>接入说明</b><span>'+use[sec.id]+'</span></div>');
+    if (src) code = dedent(src.innerHTML);
+    else if (demo && !demo.hasAttribute('data-nocode')) code = dedent(demo.innerHTML);
+    if (extra) {
+      code += (code ? '\n\n<!-- 弹层节点（放在 body 末尾） -->\n' : '') + dedent(extra.innerHTML);
+      document.body.appendChild(extra.content.cloneNode(true));
+    }
+    if (examples[sec.id]) {
+      code += '\n\n<!-- 文档专用逻辑，业务中请替换示例回调 -->\n<script>\n' + examples[sec.id] + '\n<\/script>';
+    }
+    if (code) (src || !demo ? sec : demo.parentNode).insertBefore(codeBlock(code), (src ? src.nextSibling : demo.nextSibling));
+  });
+
+  /* 侧栏目录：按 data-group 自动生成 */
+  var GROUP_IC = { '开始': 'zap', '设计基础': 'palette', '通用': 'grid', '布局': 'layout', '导航': 'workflow', '数据录入': 'form', '数据展示': 'table', '反馈': 'bellRing', '业务组件': 'cube', '教务扩展':'graduation' };
+  var groups = {}, order = [];
+  document.querySelectorAll('.doc-sec').forEach(function (s) {
+    var g = s.getAttribute('data-group');
+    if (!groups[g]) { groups[g] = []; order.push(g); }
+    groups[g].push(s);
+  });
+  var nav = document.getElementById('docNav'), html = '';
+  order.forEach(function (g) {
+    html += '<div class="nv-nav-group is-open"><button class="nv-nav-mod"><span class="nv-nav-ic"><i data-nv-icon="' + (GROUP_IC[g] || 'grid') + '"></i></span>' + g + '<i class="nv-nav-chev" data-nv-icon="chevronRight"></i></button><div class="nv-nav-subs"><div>';
+    groups[g].forEach(function (s) { html += '<a class="nv-nav-item" href="#' + s.id + '">' + s.getAttribute('data-title') + '</a>'; });
+    html += '</div></div></div>';
+  });
+  nav.innerHTML = html;
+  nav.querySelector('.nv-nav-item').classList.add('is-active');
+  document.getElementById('docCountComp').setAttribute('data-nv-count', document.querySelectorAll('.doc-sec').length - 1);
+})();
+</script>
+<script src="nova.js"></script>
+<script src="academic.js"></script>
+<script>
+(function () {
+  var content = document.querySelector('.nv-content'), nav = document.getElementById('docNav');
+
+  /* 图标墙 */
+  var names = Object.keys(Nova.icons), box = document.getElementById('docIcons');
+  box.innerHTML = names.map(function (n) { return '<button data-name="' + n + '">' + Nova.icon(n) + n + '</button>'; }).join('');
+  document.getElementById('docCountIcon').setAttribute('data-nv-count', names.length);
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var t = '<i data-nv-icon="' + b.getAttribute('data-name') + '"></i>';
+    window.copyNovaSnippet(t);
+  });
+  /* 封面数字在 Nova 初始化后才写入 data-nv-count，补一次 */
+  Nova.init(document.querySelector('.nv-hero-meta'));
+
+  /* 滚动联动目录 + 面包屑 */
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.doc-sec'));
+  var cg = document.getElementById('docCrumbGroup'), cc = document.getElementById('docCrumbCur'), lock = Infinity;
+  const $ = s=>document.querySelector(s);
+  const options=$('#docOptions'), settings=$('.doc-settings'), side=$('#catalog'), menu=$('#docMenu'), search=$('#docSearch');
+  const sheet=document.createElement('div');
+  sheet.className='nv-overlay doc-sheet';
+  sheet.setAttribute('aria-label','组件目录');
+  document.body.append(sheet);
+  function showSettings(show){
+    options.classList.toggle('is-open',show);
+    settings.setAttribute('aria-expanded',String(show));
+    if(show) {
+      document.querySelectorAll('.nv-toasts .nv-toast').forEach(t=>t.remove());
+      Nova.refresh();
+    }
+  }
+  settings.onclick=()=>showSettings(!options.classList.contains('is-open'));
+  document.addEventListener('click',e=>{if(!options.contains(e.target)&&!settings.contains(e.target))showSettings(false);});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && options.classList.contains('is-open')){showSettings(false);settings.focus();}
+  });
+  function showNav(){
+    if(!menu.offsetWidth || sheet.contains(side))return;
+    showSettings(false);
+    sheet.append(side);menu.setAttribute('aria-expanded','true');
+    Nova.open(sheet);
+    search.focus();Nova.refresh();
+  }
+  sheet.addEventListener('nv:close',()=>{
+    menu.setAttribute('aria-expanded','false');
+    $('.nv-shell').prepend(side);Nova.refresh();
+  });
+  $('#docClose').onclick=()=>Nova.close(sheet);
+  menu.onclick=showNav;
+  search.addEventListener('nv:search',showNav);
+  window.addEventListener('resize',()=>{if(innerWidth>1100 && sheet.contains(side))Nova.close(sheet);});
+  search.addEventListener('keydown',e=>{
+    if(e.key==='Enter' && !e.isComposing) { e.preventDefault(); [...nav.querySelectorAll('a')].find(x=>x.offsetWidth)?.click(); }
+  });
+  function setActive(id) {
+    const sec=secs.find(s=>s.id===id);
+    if(!sec)return;
+    const a=nav.querySelector('a[href="#'+id+'"]');
+    nav.querySelectorAll('a.is-active').forEach(x=>x.classList.remove('is-active'));
+    a.classList.add('is-active');
+    cg.textContent=sec.dataset.group;cc.textContent=sec.dataset.title;
+    const nr=nav.getBoundingClientRect(),ar=a.getBoundingClientRect();
+    if(a.offsetWidth&&(ar.top<nr.top+30||ar.bottom>nr.bottom-30))nav.scrollTop+=ar.top-nr.top-nr.height/2;
+    Nova.refresh();
+  }
+  function jump(id, push=false){
+    if(sheet.contains(side)) Nova.close(sheet);
+    const sec=secs.find(s=>s.id===id);
+    if(!sec&&id!=='top')return;
+    if(push&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
+    lock=Date.now()+100;
+    setActive(sec?sec.id:'quickstart');
+    content.scrollTo({top:sec?content.scrollTop+sec.offsetTop+sec.offsetParent.getBoundingClientRect().top-content.getBoundingClientRect().top-12:0,behavior:'instant'});
+  }
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]');
+    if(!a||e.ctrlKey||e.metaKey)return;
+    e.preventDefault();jump(a.hash.slice(1),true);
+  });
+  const restore=()=>{const id=location.hash.slice(1);jump(secs.some(s=>s.id===id)?id:'top');};
+  window.addEventListener('hashchange',restore);
+  window.addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(restore)));
+  history.scrollRestoration='manual';
+  content.addEventListener('scroll',()=>{
+    if(Date.now()<lock || !location.hash && content.scrollTop===0)return;
+    const top=content.getBoundingClientRect().top+100;
+    let sec=secs[0];
+    for(const s of secs){if(s.getBoundingClientRect().top>top)break;sec=s;}
+    if(content.scrollHeight-content.clientHeight-content.scrollTop<2)sec=secs.at(-1);
+    if(cc.textContent!==sec.dataset.title)setActive(sec.id);
+    const hash=content.scrollTop<10?'#top':'#'+sec.id;
+    if(hash!==location.hash)history.replaceState(null,'',hash);
+  },{passive:true});
+  $('#docDensity').addEventListener('change',e=>$('#demoTable').dataset.density=e.target.value);
+  Nova.academic.bindTable($('#demoTable'));
+  $('#testFail').onclick=()=>$('[data-academic=courses]').api.fail();
+  $('#filter .nv-filter').addEventListener('nv:query',e=>Nova.toast({title:e.detail.reset?'筛选条件已重置':'当前查询条件',desc:e.detail.values.filter(x=>x&&x!=='全部').join(' · ')}));
+  const modal=$('#demoModal');
+  Nova.academic.guard(modal);
+  $('#docApply').onclick=async function(){
+    if(!Nova.validate(modal))return;
+    this.disabled=true;this.classList.add('is-loading');
+    await new Promise(done=>setTimeout(done,450));
+    this.disabled=false;this.classList.remove('is-loading');
+    if(!modal.classList.contains('is-open'))return;
+    Nova.close(modal,true);
+    Nova.toast('模拟提交成功|未发送真实审批|success');
+  };
+  modal.addEventListener('nv:close',()=>{
+    modal.querySelectorAll('input,textarea,select').forEach(x=>{
+      if(x.tagName==='SELECT'){x.selectedIndex=0;x.__nvSync?.();}else x.value=x.defaultValue;
+      x.closest('.nv-field')?.classList.remove('is-error');x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby');
+    });
+  });
+
+  /* 组件搜索 */
+  document.getElementById('docSearch').addEventListener('input', function () {
+    var q = this.value.trim().toLowerCase();
+    nav.querySelectorAll('.nv-nav-group').forEach(function (g) {
+      var any = false;
+      g.querySelectorAll('.nv-nav-item').forEach(function (a) {
+        var s = document.querySelector(a.getAttribute('href'));
+        var hit = !q || (a.textContent + s.querySelector('h2').textContent).toLowerCase().indexOf(q) > -1;
+        a.style.display = hit ? '' : 'none'; any = any || hit;
+      });
+      g.style.display = any ? '' : 'none';
+    });
+    document.getElementById('docEmpty').hidden=!!nav.querySelector('a:not([style*="display: none"])');
+    if(q) nav.querySelectorAll('.nv-nav-group').forEach(g=>g.classList.add('is-open'));
+    Nova.refresh();
+  });
+
+  /* 品牌色预设 */
+  var PRESETS = { sky: ['#0ea5e9', '#6366f1'], rail: ['#1d4ed8', '#0891b2'], jade: ['#00847a', '#115e59'], violet: ['#8b5cf6', '#ec4899'] };
+  document.getElementById('docPresets').addEventListener('nv:change', function (e) {
+    var p = PRESETS[e.detail.value], r = document.documentElement.style;
+    r.setProperty('--nv-link', {sky:'#0369a1',rail:'#1e40af',jade:'#115e59',violet:'#6d28d9'}[e.detail.value]); r.setProperty('--nv-primary', p[0]); r.setProperty('--nv-primary-2', p[1]);
+  });
+
+  /* 动效曲线对比 */
+  document.getElementById('docMotionPlay').addEventListener('click', function () { document.getElementById('docMotionBox').classList.toggle('is-go'); });
+
+  $('#flowState').addEventListener('nv:change', e=>{
+    const state=e.detail.value, nodes=$('#flow .nv-flow-flat').querySelectorAll('.nv-flow-node');
+    const retry=state==='retry', withdraw=state==='withdraw';
+    nodes[0].classList.toggle('is-done', !withdraw);
+    nodes[0].querySelector('b').textContent=withdraw?'已撤回':retry?'重新提交':'提交';
+    nodes[0].querySelector('small').textContent=retry?'王老师 · 12-19 08:35':withdraw?'王老师 · 12-18 09:25':'王老师 · 12-18 09:20';
+    nodes[0].querySelector('.nv-disc span').innerHTML=Nova.icon(withdraw?'refresh':'send');
+    nodes[1].className='nv-flow-node'+(withdraw?'':retry?' is-current':' is-reject');
+    nodes[1].querySelector('b').textContent=retry||withdraw?'教研室审核':'教研室驳回';
+    nodes[1].querySelector('small').textContent=withdraw?'未处理':retry?'李老师 · 待审核':'李老师 · 12-18 11:15';
+    nodes[1].querySelector('.nv-disc span').innerHTML=Nova.icon(retry||withdraw?'users':'x');
+    Nova.flowPlay($('#flow .nv-flow-flat'));
+  });
+  /* 加载按钮 / 确认框 / 审批流重播 */
+  document.addEventListener('click', function (e) {
+    var l = e.target.closest('[data-doc="loading"]');
+    if (l) { l.disabled=true; l.classList.add('is-loading'); setTimeout(function () { l.disabled=false; l.classList.remove('is-loading'); Nova.toast('处理完成|模拟请求 1.6s|success'); }, 1600); }
+    if (e.target.closest('[data-doc="confirm"]')) {
+      Nova.confirm({ title: '确认删除该课程？', desc: '删除后关联的教学大纲与排课记录将一并移除，且不可恢复。', type: 'danger', okText: '确认删除' })
+        .then(function (ok) { Nova.toast(ok ? '已删除|《大学英语（一）》已移除|danger' : '已取消|未做任何更改|info'); });
+    }
+    if (e.target.closest('#docFlowReplay')) {
+      document.querySelectorAll('#flow .nv-flow').forEach(Nova.flowPlay);
+    }
+  });
+})();
+</script>
+</body>
+</html>

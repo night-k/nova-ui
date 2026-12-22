@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nova UI · 教务工作台 | Elliott</title>
+<meta name="author" content="Elliott (@night-k)">
+<meta name="description" content="Elliott 的桌面端管理界面作品。体验审批流、业务模块和课时进度，查看背后的原生 HTML、CSS 与 JavaScript 组件。">
+<meta name="theme-color" content="#0ea5e9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nova UI · 教务工作台 | Elliott">
+<meta property="og:description" content="Elliott 的桌面端管理界面作品。体验审批流、业务模块和课时进度，查看背后的原生 HTML、CSS 与 JavaScript 组件。">
+<meta property="og:image" content="https://night-k.github.io/nova-ui/assets/workbench.png">
+<link rel="icon" type="image/svg+xml" href="assets/nova.svg">
+  <link rel="stylesheet" href="nova/nova.css">
+  <link rel="stylesheet" href="dashboard/ui.css">
+</head>
+<body class="nv-root">
+  <div class="nv-backdrop" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="nv-shell" id="app">
+    <aside class="nv-side" id="sidebar">
+      <div class="nv-brand">
+        <div class="nv-brand-logo" aria-hidden="true"><span><b>教</b><b>EDU</b></span></div>
+        <div><strong>教学管理一体化平台</strong><small>xxxx学院</small></div>
+      </div>
+      <label class="nv-input-wrap nav-search">
+        <i data-nv-icon="search"></i>
+        <input class="nv-input" type="search" id="nav-q" placeholder="搜索菜单" aria-label="搜索菜单" data-nv-hotkey="k">
+        <kbd>⌘K</kbd>
+      </label>
+      <p id="nav-empty" role="status" hidden>没有匹配的菜单</p>
+      <nav class="nv-nav" id="nav" aria-label="主导航"></nav>
+      <div class="nv-side-foot">
+        <div class="showcase">
+          <a href="https://github.com/night-k/nova-ui" class="showcase-name" target="_blank" rel="noopener" title="在 GitHub 查看源码">
+            <img src="assets/nova.svg" width="32" height="32" alt="">
+            <span><b>Nova UI</b><small>by Elliott · @night-k</small></span>
+            <i data-nv-icon="link"></i>
+          </a>
+          <a href="nova/index.html" class="nv-btn nv-btn-soft nv-btn-sm"><i data-nv-icon="layers"></i>组件库</a>
+          <a href="nova/courses.html" class="nv-btn nv-btn-sm"><i data-nv-icon="table"></i>课程管理</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="nv-main" id="workspace">
+      <header class="nv-topbar" id="topbar">
+        <div class="nv-topbar-l">
+          <div class="nv-crumb">
+            <span class="nv-crumb-ic"><i data-nv-icon="layout"></i></span>
+            <ol><li id="crumb-group">工作台</li><li id="crumb-current">首页</li></ol>
+          </div>
+        </div>
+        <div class="nv-topbar-r">
+          <a class="nv-btn nv-btn-soft showcase-compact" href="nova/index.html">Nova UI 组件库</a>
+          <span class="nv-capsule"><span class="nv-pulse"></span>2026–2027 学年第一学期 <em>第 16 周</em></span>
+          <button class="na-motion" id="fx-switch" data-motion-cycle data-motion-default="enhanced" aria-label="切换动效"></button>
+          <button class="nv-icon-btn nv-badge" aria-label="消息通知" data-nv-toast="消息通知|5 条未读消息|info"><i data-nv-icon="bell"></i><span class="nv-count">5</span></button>
+          <span class="nv-divider-v"></span>
+          <div class="nv-user"><span class="nv-avatar">周</span><div><strong>周老师</strong><small>教务处 · 教务科</small></div></div>
+        </div>
+      </header>
+
+      <main id="main" class="nv-content">
+        <div class="page">
+          <section class="nv-hero nv-reveal" id="hero">
+            <div>
+              <span class="nv-hero-tag"><span class="nv-pulse"></span>教务处工作台 · 交互演示</span>
+              <h1>下午好，周老师<br><span class="nv-shine-text">本周还有 <span data-pending>23</span> 项审批等待处理</span></h1>
+              <p>教学任务导入已覆盖 18 个二级学院中的 16 个，授课计划提交率较上周提升 4.1%。</p>
+              <div class="nv-hero-actions">
+                <button class="nv-btn nv-btn-white" id="task-import"><i data-nv-icon="upload"></i>导入教学任务</button>
+                <button class="nv-btn nv-btn-ghost-w" data-scroll="review"><i data-nv-icon="check"></i>去审批</button>
+                <button class="nv-btn nv-btn-ghost-w" data-scroll="hours"><i data-nv-icon="chart"></i>课时统计</button>
+              </div>
+              <div class="nv-hero-meta">
+                <div><b data-nv-count="16">0</b>已导入学院</div>
+                <div><b data-nv-count="412">0</b>授课教师</div>
+                <div><b data-nv-count="38216">0</b>本学期总课时</div>
+              </div>
+            </div>
+            <div class="nv-stack-scene" data-nv-stack="60,92,74,120,84,140,100,70,110">
+              <div class="nv-float-chip"><span class="nv-pulse"></span>审批通过率 <b>96.8%</b></div>
+              <div class="nv-float-chip"><span class="nv-pulse"></span>待处理 <b data-pending>23</b></div>
+            </div>
+          </section>
+
+          <section class="kpi-row" id="kpis" aria-label="教学概览"></section>
+          <section class="dashboard-pair">
+            <div class="nv-card nv-spot nv-reveal" id="review">
+              <div class="nv-card-head">
+                <h2 class="nv-card-title">待我审批 <small class="nv-card-sub">按到达时间排序</small></h2>
+                <div class="nv-seg" id="seg"><button class="is-active">全部</button><button>教学任务</button><button>调停课</button><button>督导</button></div>
+              </div>
+              <div class="nv-card-body" id="todos"></div>
+            </div>
+            <div class="nv-card nv-spot nv-reveal" id="progress">
+              <div class="nv-card-head">
+                <h2 class="nv-card-title">审批进度 <small class="nv-card-sub">机车学院 · 教学任务导入 V3</small></h2>
+                <button class="nv-btn nv-btn-sm" id="replay-flow"><i data-nv-icon="refresh"></i>重播</button>
+              </div>
+              <div class="nv-card-body">
+                <div class="nv-flow"><div class="nv-flow-inner">
+                  <div class="nv-flow-rail"><i></i></div>
+                  <div class="nv-flow-nodes" id="flow-nodes"></div>
+                </div></div>
+                <div class="flow-meta">
+                  <div>提交人<b>李老师（机车学院）</b></div>
+                  <div id="flow-state">已等待<b>1 天 4 小时</b></div>
+                  <div>结果文件<b>教学任务导入.xlsx</b></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="dashboard-pair">
+            <div class="nv-card nv-spot nv-reveal">
+              <div class="nv-card-head"><h2 class="nv-card-title">业务模块</h2></div>
+              <div class="nv-card-body"><div id="tiles" role="group" aria-label="业务模块"></div></div>
+            </div>
+            <div class="nv-card nv-spot nv-reveal" id="hours">
+              <div class="nv-card-head"><h2 class="nv-card-title">课时完成情况 <small class="nv-card-sub">红线为核定目标</small></h2></div>
+              <div class="nv-card-body chart-wrap">
+                <div class="nv-ring" data-nv-ring="78.6" data-dec="1" data-label="完成率"></div>
+                <div id="bars"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="nv-card nv-reveal" id="files">
+            <div class="nv-card-head">
+              <h2 class="nv-card-title">最近结果文件 <small class="nv-card-sub">教学运行 · 各功能提交的结果文件</small></h2>
+              <div class="nv-toolbar">
+                <label class="nv-input-wrap"><i data-nv-icon="search"></i><input type="search" id="file-query" class="nv-input" placeholder="搜索文件 / 学院" aria-label="搜索文件或学院"></label>
+                <select id="file-state" class="nv-input" aria-label="筛选状态">
+                  <option value="">全部状态</option><option>审批中</option><option>待审批</option><option>已通过</option><option>已退回</option>
+                </select>
+                <button class="nv-btn nv-btn-primary" data-nv-toast="导出 Word|仅展示导出操作，未生成文件|info"><i data-nv-icon="download"></i>导出 Word</button>
+              </div>
+            </div>
+            <div class="nv-card-body">
+              <div class="nv-table-wrap">
+                <table class="nv-table nv-list" data-density="standard">
+                  <thead><tr><th>结果文件</th><th>功能</th><th>提交学院</th><th>状态</th><th>版本</th><th>提交时间</th><th class="nv-col-act">操作</th></tr></thead>
+                  <tbody id="rows"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="nv-overlay na-course-layer" id="overlay">
+    <div class="nv-modal">
+      <div class="nv-modal-head"><h3 id="m-title"></h3><button class="nv-btn nv-btn-icon nv-btn-text" data-nv-close aria-label="关闭"><i data-nv-icon="x"></i></button></div>
+      <div class="nv-modal-body" id="m-body"></div>
+      <div class="nv-modal-foot"></div>
+    </div>
+  </div>
+  <script src="nova/nova.js"></script>
+  <script src="nova/academic.js"></script>
+  <script src="dashboard/fx.js"></script>
+</body>
+</html>
