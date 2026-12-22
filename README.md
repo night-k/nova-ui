@@ -68,4 +68,12 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 人物、机构和业务数据均为示例。文件由浏览器在本地读取，建议使用内置样例。审批与课程修改会在重新加载后重置。部分菜单、附件和 Word 导出仅展示操作反馈。项目未连接学校系统或真实业务接口。
 
-欢迎在 [Issues](https://github.com/night-k/nova-ui/issues) 留下你在管理系统里遇到的交互问题。
+## 反馈与升级
+
+意见请发到 GitHub，方便后来的人看到同样的问题。
+
+- 交互问题和升级建议：[Issues](https://github.com/night-k/nova-ui/issues)
+- 版本记录：[CHANGELOG](CHANGELOG.md)
+- 已发布版本：[Releases](https://github.com/night-k/nova-ui/releases)
+
+欢迎在 Issues 留下你在管理系统里遇到的交互问题。
