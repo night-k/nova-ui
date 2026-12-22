@@ -1,6 +1,6 @@
 # Nova UI
 
-**一套从教务工作台长出来的桌面端组件库** · [Elliott (@night-k)](https://github.com/night-k)
+**一套3D后台组件库** · [Elliott (@night-k)](https://github.com/night-k)
 
 [体验工作台](https://night-k.github.io/nova-ui/) · [浏览组件与代码](https://night-k.github.io/nova-ui/nova/) · [操作课程表格](https://night-k.github.io/nova-ui/nova/courses.html)
 
@@ -8,9 +8,7 @@
 
 ## 我为什么做 Nova UI
 
-一张课表里有几十门课，一次导入可能有上千行。做这套界面时，我最关心的是，用户能不能一眼看出哪些事情已经完成、哪一步需要自己处理、出错后从哪里改起。
-
-我把这些问题放进一个可以操作的工作台，再把重复出现的交互整理成组件。工作台和课程管理共用同一套样式、图标和交互脚本。
+做一套好看的3D模版.
 
 ## 值得试的三个细节
 
